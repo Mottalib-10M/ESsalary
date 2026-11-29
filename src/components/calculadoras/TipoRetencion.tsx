@@ -4,7 +4,7 @@ import { useState, useMemo } from 'react';
 import { calcularSueldoNeto, situacionFamiliarDefecto } from '../../lib/irpf-engine';
 import type { SituacionFamiliar } from '../../lib/irpf-engine';
 import type { CCAACodigo } from '../../data/comunidades-autonomas';
-import { formatPercent, formatEuros } from '../../lib/format-es';
+import { formatPercent, formatEuros, setFormatLocale } from '../../lib/format-es';
 import CampoSalario from '../ui/CampoSalario';
 import SelectorCCAA from '../ui/SelectorCCAA';
 import SelectorSituacionFamiliar from '../ui/SelectorSituacionFamiliar';
@@ -14,6 +14,7 @@ interface TipoRetencionProps {
 }
 
 export default function TipoRetencion({ lang = 'es' }: TipoRetencionProps) {
+  setFormatLocale(lang);
   const l = lang === 'en';
   const [bruto, setBruto] = useState('30000');
   const [ccaa, setCcaa] = useState<CCAACodigo>('MD');

@@ -1,5 +1,5 @@
 import { dec } from '../../lib/dec';
-import { formatEuros, formatPercent } from '../../lib/format-es';
+import { formatEuros, formatPercent, setFormatLocale } from '../../lib/format-es';
 import type { DesgloseSueldo } from '../../lib/irpf-engine';
 
 interface PanelResultadoProps {
@@ -7,7 +7,8 @@ interface PanelResultadoProps {
   lang?: 'es' | 'en';
 }
 
-export default function PanelResultado({ resultado, lang = 'es' }: PanelResultadoProps) {
+export default function PanelResultado({ resultado, lang = 'es', nota = true }: PanelResultadoProps & { nota?: boolean }) {
+  setFormatLocale(lang);
   const l = lang === 'en';
   const {
     brutoAnual,
@@ -94,11 +95,7 @@ export default function PanelResultado({ resultado, lang = 'es' }: PanelResultad
             />
           </tbody>
         </table>
-        <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
-          {l
-            ? 'The monthly net spreads the final annual income tax over your payments. Your payslip withholds IRPF with the AEAT withholding algorithm, so the payslip can differ from this figure, sometimes by tens of euros a month; the difference is settled in the annual tax return.'
-            : 'El neto mensual reparte entre las pagas el IRPF anual definitivo. La nómina retiene según el algoritmo de retenciones de la AEAT, por lo que la nómina puede diferir de esta cifra, a veces en decenas de euros al mes; la diferencia se regulariza en la declaración de la Renta.'}
-        </p>
+        {nota && <NotaNeto lang={lang} />}
       </div>
     </div>
   );
@@ -200,5 +197,17 @@ function FilaTabla({
         {value}
       </td>
     </tr>
+  );
+}
+
+/** Nota sobre el neto mensual ; el simulador del sueldo neto la pone a todo lo ancho bajo sus dos columnas. */
+export function NotaNeto({ lang = 'es', className = '' }: { lang?: 'es' | 'en'; className?: string }) {
+  const l = lang === 'en';
+  return (
+    <p className={`mt-2 text-xs text-gray-500 dark:text-gray-400 ${className}`}>
+          {l
+            ? 'The monthly net spreads the final annual income tax over your payments. Your payslip withholds IRPF with the AEAT withholding algorithm, so the payslip can differ from this figure, sometimes by tens of euros a month; the difference is settled in the annual tax return.'
+            : 'El neto mensual reparte entre las pagas el IRPF anual definitivo. La nómina retiene según el algoritmo de retenciones de la AEAT, por lo que la nómina puede diferir de esta cifra, a veces en decenas de euros al mes; la diferencia se regulariza en la declaración de la Renta.'}
+    </p>
   );
 }

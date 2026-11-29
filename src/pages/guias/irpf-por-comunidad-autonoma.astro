@@ -54,15 +54,17 @@ import MiniSimAutonome from '../../components/calc/MiniSimAutonome';
 
 <Layout title={title} description={description} ogType="article" schema={schemas}>
   <article class="mx-auto max-w-6xl px-4 pb-8 pt-4">
-    <nav class="mb-3 text-sm text-medium-gray">
-      <a href="/" class="hover:text-brand">Inicio</a> /
-      <a href="/guias/" class="hover:text-brand">Guías</a> /
-      <span class="text-charcoal dark:text-gray-200">IRPF por Comunidad Autónoma</span>
-    </nav>
+    <div data-bandeau>
+      <nav class="mb-3 text-sm text-medium-gray">
+        <a href="/" class="hover:text-brand">Inicio</a> /
+        <a href="/guias/" class="hover:text-brand">Guías</a> /
+        <span class="text-charcoal dark:text-gray-200">IRPF por Comunidad Autónoma</span>
+      </nav>
 
-    <h1 class="mb-3 text-2xl font-bold text-charcoal sm:text-3xl md:text-4xl dark:text-gray-100">
-      IRPF por Comunidad Autónoma: Comparativa Completa ({CURRENT_FISCAL_YEAR})
-    </h1>
+      <h1 class="mb-3 text-2xl font-bold text-charcoal sm:text-3xl md:text-4xl dark:text-gray-100">
+        IRPF por Comunidad Autónoma: Comparativa Completa ({CURRENT_FISCAL_YEAR})
+      </h1>
+    </div>
 
 
     <Clamp id="chapeau" locale="es">

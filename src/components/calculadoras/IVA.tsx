@@ -1,7 +1,7 @@
 import BarraResultado from '../ui/BarraResultado';
 import { useState, useMemo } from 'react';
 import CampoEntrada from '../ui/CampoEntrada';
-import { formatEuros } from '../../lib/format-es';
+import { formatEuros, setFormatLocale } from '../../lib/format-es';
 
 type TipoIVA = 0.21 | 0.10 | 0.04;
 type Operacion = 'anadir' | 'quitar';
@@ -19,6 +19,7 @@ const TIPOS_IVA_EN: { valor: TipoIVA; etiqueta: string; nombre: string }[] = [
 ];
 
 export default function IVA({ lang = 'es' }: { lang?: 'es' | 'en' }) {
+  setFormatLocale(lang);
   const l = lang === 'en';
   const TIPOS_IVA = l ? TIPOS_IVA_EN : TIPOS_IVA_ES;
   const [importe, setImporte] = useState('1000');

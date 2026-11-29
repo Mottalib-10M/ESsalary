@@ -3,12 +3,13 @@ import { useState, useMemo } from 'react';
 import { calcularIRPF, calcularSeguridadSocialAnual, calcularMinimoPersonalFamiliar, rendimientoNetoReducido, situacionFamiliarDefecto, type SituacionFamiliar } from '../../lib/irpf-engine';
 import { gastosDeduciblesTrabajo2026 } from '../../data/irpf-2026';
 import type { CCAACodigo } from '../../data/comunidades-autonomas';
-import { formatEuros, formatPercent } from '../../lib/format-es';
+import { formatEuros, formatPercent, setFormatLocale } from '../../lib/format-es';
 import CampoSalario from '../ui/CampoSalario';
 import SelectorCCAA from '../ui/SelectorCCAA';
 import SelectorSituacionFamiliar from '../ui/SelectorSituacionFamiliar';
 
 export default function IRPF({ lang = 'es' }: { lang?: 'es' | 'en' }) {
+  setFormatLocale(lang);
   const l = lang === 'en';
   const [brutoAnual, setBrutoAnual] = useState('30000');
   const [ccaa, setCCAA] = useState<CCAACodigo>('MD');

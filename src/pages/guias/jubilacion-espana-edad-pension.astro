@@ -1,4 +1,5 @@
 ---
+import { aniosMeses } from '../../lib/duracion';
 import Clamp from '../../components/ui/Clamp.astro';
 import Layout from '../../components/layout/Layout.astro';
 import { SITE_NAME, CURRENT_FISCAL_YEAR } from '../../config';
@@ -46,15 +47,17 @@ import MiniSimAutonome from '../../components/calc/MiniSimAutonome';
 
 <Layout title={title} description={description} ogType="article" schema={schemas}>
   <article class="mx-auto max-w-6xl px-4 pb-8 pt-4">
-    <nav class="mb-3 text-sm text-medium-gray">
-      <a href="/" class="hover:text-brand">Inicio</a> /
-      <a href="/guias/" class="hover:text-brand">Guías</a> /
-      <span class="text-charcoal dark:text-gray-200">Jubilación en España</span>
-    </nav>
+    <div data-bandeau>
+      <nav class="mb-3 text-sm text-medium-gray">
+        <a href="/" class="hover:text-brand">Inicio</a> /
+        <a href="/guias/" class="hover:text-brand">Guías</a> /
+        <span class="text-charcoal dark:text-gray-200">Jubilación en España</span>
+      </nav>
 
-    <h1 class="mb-3 text-2xl font-bold text-charcoal sm:text-3xl md:text-4xl dark:text-gray-100">
-      Jubilación en España: Edad, Pensión y Cómo se Calcula ({CURRENT_FISCAL_YEAR})
-    </h1>
+      <h1 class="mb-3 text-2xl font-bold text-charcoal sm:text-3xl md:text-4xl dark:text-gray-100">
+        Jubilación en España: Edad, Pensión y Cómo se Calcula ({CURRENT_FISCAL_YEAR})
+      </h1>
+    </div>
 
 
     <Clamp id="chapeau" locale="es">
@@ -165,7 +168,7 @@ import MiniSimAutonome from '../../components/calc/MiniSimAutonome';
       <section>
         <h2 class="text-2xl font-bold text-charcoal dark:text-gray-100">8. Ejemplo práctico: 35 años cotizados y una base de 2.500 €</h2>
         <p>
-          Un trabajador nacido en enero de 1960, con 35 años cotizados y una base constante de 2.500 € al mes, llega a su edad ordinaria de {Math.floor(ej.edadOrdinariaMeses / 12)} años y {ej.edadOrdinariaMeses % 12} meses en {ej.anioHecho} con {Math.floor(ej.mesesCotizados / 12)} años y {ej.mesesCotizados % 12} meses cotizados. Su base reguladora es de {eur2(ej.baseReguladora)} (la fórmula {ej.metodo === 'nueva' ? 'nueva' : 'de 2023'} resulta más favorable), su porcentaje del {num(ej.porcentaje, 2)} % y su pensión, {eur2(ej.pensionMensual)} al mes, {eur(ej.pensionAnual)} al año en 14 pagas. A esa cantidad se le aplica después la retención de IRPF, porque la pensión tributa como rendimiento del trabajo.
+          Un trabajador nacido en enero de 1960, con 35 años cotizados y una base constante de 2.500 € al mes, llega a su edad ordinaria de {aniosMeses(ej.edadOrdinariaMeses)} en {ej.anioHecho} con {aniosMeses(ej.mesesCotizados)} cotizados. Su base reguladora es de {eur2(ej.baseReguladora)} (la fórmula {ej.metodo === 'nueva' ? 'nueva' : 'de 2023'} resulta más favorable), su porcentaje del {num(ej.porcentaje, 2)} % y su pensión, {eur2(ej.pensionMensual)} al mes, {eur(ej.pensionAnual)} al año en 14 pagas. A esa cantidad se le aplica después la retención de IRPF, porque la pensión tributa como rendimiento del trabajo.
         </p>
         <p>
           <a href="/calculadora-jubilacion/" class="text-brand hover:underline">Calcula tu pensión estimada con el simulador de jubilación</a>.

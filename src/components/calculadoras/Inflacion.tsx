@@ -1,10 +1,11 @@
 import BarraResultado from '../ui/BarraResultado';
 import { useState, useMemo } from 'react';
 import { calcularImpactoInflacion } from '../../lib/finanz-engine';
-import { formatEuros, formatPercent } from '../../lib/format-es';
+import { formatEuros, formatPercent, setFormatLocale } from '../../lib/format-es';
 import CampoEntrada from '../ui/CampoEntrada';
 
 export default function Inflacion({ lang = 'es' }: { lang?: 'es' | 'en' }) {
+  setFormatLocale(lang);
   const l = lang === 'en';
   const [cantidad, setCantidad] = useState('10000');
   const [inflacion, setInflacion] = useState('3');

@@ -2,7 +2,7 @@ import BarraResultado from '../ui/BarraResultado';
 import { dec } from '../../lib/dec';
 import { useState, useMemo } from 'react';
 import CampoEntrada from '../ui/CampoEntrada';
-import { formatEuros } from '../../lib/format-es';
+import { formatEuros, setFormatLocale } from '../../lib/format-es';
 
 type ComunidadAutonoma =
   | 'madrid'
@@ -32,10 +32,10 @@ const COMUNIDADES: { value: ComunidadAutonoma; label: string }[] = [
 ];
 
 const GRUPOS: { value: GrupoParentesco; label: string }[] = [
-  { value: 'I', label: 'Grupo I: descendientes menores de 21 años' },
-  { value: 'II', label: 'Grupo II: descendientes 21+, cónyuge, ascendientes' },
+  { value: 'I', label: 'Grupo I: descendientes menores de 21' },
+  { value: 'II', label: 'Grupo II: cónyuge, ascend. y descend.' },
   { value: 'III', label: 'Grupo III: hermanos, tíos, sobrinos' },
-  { value: 'IV', label: 'Grupo IV: otros (sin parentesco cercano)' },
+  { value: 'IV', label: 'Grupo IV: otros (sin parentesco)' },
 ];
 
 /** Escala progresiva estatal del Impuesto de Sucesiones */
@@ -183,6 +183,7 @@ interface HerenciaProps {
 }
 
 export default function Herencia({ lang = 'es' }: HerenciaProps) {
+  setFormatLocale(lang);
   const l = lang === 'en';
   const [valor, setValor] = useState('200000');
   const [ccaa, setCcaa] = useState<ComunidadAutonoma>('madrid');
@@ -244,7 +245,7 @@ export default function Herencia({ lang = 'es' }: HerenciaProps) {
             <p className="mt-1 text-xs text-gray-500">{' '}</p>
           </div>
         </div>
-        <div className="flex h-full flex-col">
+        <div className="flex h-full flex-col sm:col-span-2">
           <label
             htmlFor="her-grupo"
             className="mb-1 flex-1 text-sm font-medium text-gray-700 dark:text-gray-300"

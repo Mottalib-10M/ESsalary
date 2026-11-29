@@ -38,15 +38,17 @@ import MiniSimAutonome from '../../../components/calc/MiniSimAutonome';
 
 <Layout title={title} description={description} schema={schemas} locale="en">
   <div class="mx-auto max-w-6xl px-4 pb-8 pt-4">
-    <nav class="mb-3 text-sm text-medium-gray">
-      <a href="/en/" class="hover:text-brand">Home</a> /
-      <a href="/en/guides/" class="hover:text-brand">Guides</a> /
-      <span class="text-charcoal dark:text-gray-200">Income Tax Brackets</span>
-    </nav>
+    <div data-bandeau>
+      <nav class="mb-3 text-sm text-medium-gray">
+        <a href="/en/" class="hover:text-brand">Home</a> /
+        <a href="/en/guides/" class="hover:text-brand">Guides</a> /
+        <span class="text-charcoal dark:text-gray-200">Income Tax Brackets</span>
+      </nav>
 
-    <h1 class="mb-3 text-2xl font-bold text-charcoal sm:text-3xl md:text-4xl dark:text-gray-100">
-      Income Tax Brackets in Spain ({CURRENT_FISCAL_YEAR})
-    </h1>
+      <h1 class="mb-3 text-2xl font-bold text-charcoal sm:text-3xl md:text-4xl dark:text-gray-100">
+        Income Tax Brackets in Spain ({CURRENT_FISCAL_YEAR})
+      </h1>
+    </div>
 
 
       <Clamp id="chapeau" locale="en">

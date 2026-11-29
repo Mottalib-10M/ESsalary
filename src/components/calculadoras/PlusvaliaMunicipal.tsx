@@ -2,7 +2,7 @@ import BarraResultado from '../ui/BarraResultado';
 import { dec } from '../../lib/dec';
 import { useState, useMemo } from 'react';
 import CampoEntrada from '../ui/CampoEntrada';
-import { formatEuros } from '../../lib/format-es';
+import { formatEuros, setFormatLocale } from '../../lib/format-es';
 
 /** Coeficientes máximos por años de tenencia (RDL 26/2021, actualizados) */
 const COEFICIENTES: Record<number, number> = {
@@ -104,6 +104,7 @@ function calcularPlusvalia(
 }
 
 export default function PlusvaliaMunicipal({ lang = 'es' }: { lang?: 'es' | 'en' }) {
+  setFormatLocale(lang);
   const l = lang === 'en';
   const [valorCatastralSuelo, setValorCatastralSuelo] = useState('80000');
   const [precioCompra, setPrecioCompra] = useState('180000');
@@ -336,6 +337,7 @@ export default function PlusvaliaMunicipal({ lang = 'es' }: { lang?: 'es' | 'en'
           </div>
 
           {/* Tabla resumen detallada */}
+          <p data-indice-defilement className="indice-defilement md:hidden">{lang === 'en' ? 'Swipe sideways to see the whole table →' : 'Desliza para ver toda la tabla →'}</p>
           <div className="overflow-x-auto rounded-lg border border-gray-200 dark:border-gray-600">
             <table className="w-full text-sm">
               <thead>

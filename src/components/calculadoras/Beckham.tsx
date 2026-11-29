@@ -2,11 +2,12 @@ import BarraResultado from '../ui/BarraResultado';
 import { useState, useMemo } from 'react';
 import { calcularBeckham, calcularSueldoNeto, situacionFamiliarDefecto, calcularSeguridadSocialAnual } from '../../lib/irpf-engine';
 import type { CCAACodigo } from '../../data/comunidades-autonomas';
-import { formatEuros, formatPercent } from '../../lib/format-es';
+import { formatEuros, formatPercent, setFormatLocale } from '../../lib/format-es';
 import CampoSalario from '../ui/CampoSalario';
 import SelectorCCAA from '../ui/SelectorCCAA';
 
 export default function Beckham({ lang = 'es' }: { lang?: 'es' | 'en' }) {
+  setFormatLocale(lang);
   const l = lang === 'en';
   const [brutoAnual, setBrutoAnual] = useState('80000');
   const [ccaa, setCCAA] = useState<CCAACodigo>('MD');

@@ -2,12 +2,13 @@ import BarraResultado from '../ui/BarraResultado';
 import { useState, useMemo } from 'react';
 import { calcularBrutoDesdeNeto, calcularSueldoNeto, situacionFamiliarDefecto, type SituacionFamiliar } from '../../lib/irpf-engine';
 import type { CCAACodigo } from '../../data/comunidades-autonomas';
-import { formatEuros, formatPercent } from '../../lib/format-es';
+import { formatEuros, formatPercent, setFormatLocale } from '../../lib/format-es';
 import CampoSalario from '../ui/CampoSalario';
 import SelectorCCAA from '../ui/SelectorCCAA';
 import PanelResultado from '../ui/PanelResultado';
 
 export default function SalarioBruto({ lang = 'es' }: { lang?: 'es' | 'en' }) {
+  setFormatLocale(lang);
   const l = lang === 'en';
   const [netoDeseado, setNetoDeseado] = useState('24000');
   const [ccaa, setCCAA] = useState<CCAACodigo>('MD');

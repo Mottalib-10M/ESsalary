@@ -26,7 +26,7 @@ export default function SelectorCCAA({ value, onChange, id = 'ccaa', lang = 'es'
         >
           {ccaaOrdenadas.map((ccaa) => (
             <option key={ccaa.codigo} value={ccaa.codigo}>
-              {ccaa.nombre}{ccaa.esForal ? ' (Foral)' : ''}
+              {ccaa.nombre.length > 20 ? ccaa.nombreCorto : ccaa.nombre}{ccaa.esForal ? ' (Foral)' : ''}
             </option>
           ))}
         </select>

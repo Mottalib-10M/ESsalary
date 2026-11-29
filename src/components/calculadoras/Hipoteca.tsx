@@ -2,7 +2,7 @@ import BarraResultado from '../ui/BarraResultado';
 import { dec } from '../../lib/dec';
 import { useState, useMemo } from 'react';
 import CampoEntrada from '../ui/CampoEntrada';
-import { formatEuros, formatPercent } from '../../lib/format-es';
+import { formatEuros, formatPercent, setFormatLocale } from '../../lib/format-es';
 
 type TipoHipoteca = 'fija' | 'variable';
 
@@ -19,6 +19,7 @@ interface HipotecaProps {
 }
 
 export default function Hipoteca({ lang = 'es' }: HipotecaProps) {
+  setFormatLocale(lang);
   const l = lang === 'en';
   const [precio, setPrecio] = useState('250000');
   const [ahorro, setAhorro] = useState('50000');
@@ -137,6 +138,8 @@ export default function Hipoteca({ lang = 'es' }: HipotecaProps) {
               )}
             </p>
           </div>
+
+          <p data-indice-defilement className="indice-defilement md:hidden">{lang === 'en' ? 'Swipe sideways to see the whole table →' : 'Desliza para ver toda la tabla →'}</p>
 
           <div className="overflow-x-auto rounded-lg border border-gray-200 dark:border-gray-600">
             <table className="w-full text-sm">

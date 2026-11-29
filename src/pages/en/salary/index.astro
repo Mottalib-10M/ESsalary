@@ -6,7 +6,9 @@ import { buildBreadcrumbSchema } from '../../../lib/seo';
 import { allSalaryPagesEn, formatAmountEnglish } from '../../../data/salary-pages-config-en';
 import { calcularSueldoNeto, situacionFamiliarDefecto } from '../../../lib/irpf-engine';
 import { tipoEmpleadoIndefinido } from '../../../data/seguridad-social-2026';
-import { formatEuros } from '../../../lib/format-es';
+import { formatEuros as formatEurosEs, setFormatLocale } from '../../../lib/format-es';
+// Page anglaise : nombres à l'anglaise (« €1,234 »)
+const formatEuros = (...a: Parameters<typeof formatEurosEs>) => { setFormatLocale('en'); return formatEurosEs(...a); };
 
 const title = `Gross to Net Salary Table Spain ${CURRENT_FISCAL_YEAR}: Every Amount`;
 const description = `How much net salary do you keep from each gross amount in Spain? Full table with monthly and annual figures, IRPF and Social Security breakdown. Data ${CURRENT_FISCAL_YEAR}.`;
@@ -36,14 +38,16 @@ import MiniSimAutonome from '../../../components/calc/MiniSimAutonome';
 ---
 
 <Layout title={title} description={description} schema={schemas} locale="en">
-  <div class="mx-auto max-w-4xl px-4 pb-8 pt-4">
-    <nav class="mb-3 text-sm text-medium-gray">
-      <a href="/en/" class="hover:text-brand">Home</a> / <span class="text-charcoal dark:text-gray-200">Salaries</span>
-    </nav>
+  <div class="mx-auto max-w-6xl px-4 pb-8 pt-4">
+    <div data-bandeau>
+      <nav class="mb-3 text-sm text-medium-gray">
+        <a href="/en/" class="hover:text-brand">Home</a> / <span class="text-charcoal dark:text-gray-200">Salaries</span>
+      </nav>
 
-    <h1 class="mb-3 text-2xl font-bold text-charcoal sm:text-3xl md:text-4xl dark:text-gray-100">
-      Gross to Net Salary Table in Spain ({CURRENT_FISCAL_YEAR})
-    </h1>
+      <h1 class="mb-3 text-2xl font-bold text-charcoal sm:text-3xl md:text-4xl dark:text-gray-100">
+        Gross to Net Salary Table in Spain ({CURRENT_FISCAL_YEAR})
+      </h1>
+    </div>
 
     <Clamp id="chapeau" locale="en">
     <p class="text-lg text-dark-gray dark:text-gray-300">

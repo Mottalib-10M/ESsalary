@@ -2,10 +2,11 @@ import BarraResultado from '../ui/BarraResultado';
 import { dec } from '../../lib/dec';
 import { useState, useMemo } from 'react';
 import { calcularInteresCompuesto } from '../../lib/finanz-engine';
-import { formatEuros, formatPercent } from '../../lib/format-es';
+import { formatEuros, formatPercent, setFormatLocale } from '../../lib/format-es';
 import CampoEntrada from '../ui/CampoEntrada';
 
 export default function InteresCompuesto({ lang = 'es' }: { lang?: 'es' | 'en' }) {
+  setFormatLocale(lang);
   const l = lang === 'en';
   const [capitalInicial, setCapitalInicial] = useState('10000');
   const [tipoAnual, setTipoAnual] = useState('7');

@@ -2,7 +2,7 @@ import BarraResultado from '../ui/BarraResultado';
 import { useState, useMemo } from 'react';
 import { calcularSueldoNeto, situacionFamiliarDefecto } from '../../lib/irpf-engine';
 import type { CCAACodigo } from '../../data/comunidades-autonomas';
-import { formatEuros } from '../../lib/format-es';
+import { formatEuros, setFormatLocale } from '../../lib/format-es';
 import CampoSalario from '../ui/CampoSalario';
 import SelectorCCAA from '../ui/SelectorCCAA';
 
@@ -11,6 +11,7 @@ interface PagasExtraProps {
 }
 
 export default function PagasExtra({ lang = 'es' }: PagasExtraProps) {
+  setFormatLocale(lang);
   const l = lang === 'en';
   const [brutoAnual, setBrutoAnual] = useState('30000');
   const [ccaa, setCCAA] = useState<CCAACodigo>('MD');

@@ -173,6 +173,7 @@ export default function Jubilacion({ lang = 'es', hoy, cuandoInicial = 'ordinari
           <p data-cle className="mt-1 text-4xl font-bold tabular-nums text-blue-900 dark:text-blue-100">{eur(r.pensionMensual)}</p>
           <p className="mt-1 text-sm text-blue-900 dark:text-blue-200">{r.derecho ? `${t.mesUd} · ${eur(r.pensionAnual)} ${t.anual}` : (r.motivo === 'carencia' ? `${t.sinDerecho.carencia} ${eur(PJ.pensionNoContributivaAnual / 14)} × 14.` : t.sinDerecho.carenciaEspecifica)}</p>
         </div>
+        <p data-indice-defilement className="indice-defilement md:hidden">{lang === 'en' ? 'Swipe sideways to see the whole table →' : 'Desliza para ver toda la tabla →'}</p>
         <div className="overflow-x-auto rounded-lg border border-gray-200 dark:border-gray-600">
           <table className="w-full text-sm">
             <caption className="sr-only">{t.head}</caption>

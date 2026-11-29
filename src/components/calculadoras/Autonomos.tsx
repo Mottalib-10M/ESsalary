@@ -2,11 +2,12 @@ import BarraResultado from '../ui/BarraResultado';
 import { useState, useMemo } from 'react';
 import { type CCAACodigo } from '../../data/comunidades-autonomas';
 import { calcularNetoAutonomo } from '../../lib/autonomo-engine';
-import { formatEuros, formatPercent } from '../../lib/format-es';
+import { formatEuros, formatPercent, setFormatLocale } from '../../lib/format-es';
 import CampoSalario from '../ui/CampoSalario';
 import SelectorCCAA from '../ui/SelectorCCAA';
 
 export default function Autonomos({ lang = 'es' }: { lang?: 'es' | 'en' }) {
+  setFormatLocale(lang);
   const l = lang === 'en';
   const [ingresos, setIngresos] = useState('36000');
   const [gastos, setGastos] = useState('6000');

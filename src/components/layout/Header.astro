@@ -50,7 +50,7 @@ const switchUrl = getAlternateUrl(currentPath, switchLocale) || (switchLocale ==
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
             </svg>
           </button>
-          <div class="dropdown-panel invisible absolute left-0 top-full z-50 min-w-[220px] rounded-lg border border-gray-200 bg-white py-2 opacity-0 shadow-lg transition-all duration-150 dark:border-gray-700 dark:bg-gray-800">
+          <div class="dropdown-panel hidden absolute left-0 top-full z-50 min-w-[220px] rounded-lg border border-gray-200 bg-white py-2 shadow-lg dark:border-gray-700 dark:bg-gray-800">
             {items.map(({ href, label: itemLabel }) => (
               <a
                 href={href}
@@ -128,7 +128,7 @@ const switchUrl = getAlternateUrl(currentPath, switchLocale) || (switchLocale ==
   <!-- Mobile menu -->
   <nav
     id="mobile-menu"
-    class="hidden border-t border-gray-200 bg-white px-4 pb-4 md:hidden dark:border-gray-700 dark:bg-gray-900"
+    class="hidden max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain border-t border-gray-200 bg-white px-4 pb-4 md:hidden dark:border-gray-700 dark:bg-gray-900"
     aria-label={mobileMenuLabel}
   >
     {dropdowns.map(({ label, items }) => (
@@ -188,8 +188,7 @@ const switchUrl = getAlternateUrl(currentPath, switchLocale) || (switchLocale ==
   /* Desktop dropdown: show on hover */
   .dropdown-wrapper:hover .dropdown-panel,
   .dropdown-wrapper:focus-within .dropdown-panel {
-    visibility: visible;
-    opacity: 1;
+    display: block;
   }
   .dropdown-wrapper:hover .dropdown-chevron,
   .dropdown-wrapper:focus-within .dropdown-chevron {

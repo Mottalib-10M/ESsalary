@@ -1,4 +1,5 @@
 ---
+import { aniosMeses } from '../lib/duracion';
 import Clamp from '../components/ui/Clamp.astro';
 import CalculadoraLayout from '../layouts/CalculadoraLayout.astro';
 import IndemnizacionDespido from '../components/calculadoras/IndemnizacionDespido';
@@ -49,7 +50,7 @@ const faqs = [
     <div class="prose max-w-none text-dark-gray dark:text-gray-300 leading-relaxed">
       <h2 class="text-xl font-bold text-charcoal dark:text-gray-100">Mismo salario, cuatro indemnizaciones</h2>
       <p>
-        El motivo del despido pesa más que el sueldo. Esta tabla aplica el motor de la calculadora a la misma persona, 30.000 € al año y alta en marzo de 2016, con baja el 3 de octubre de 2026: {Math.floor(imp.mesesServicio / 12)} años y {imp.mesesServicio % 12} meses de antigüedad y un salario diario de {eur2(imp.salarioDiario)}.
+        El motivo del despido pesa más que el sueldo. Esta tabla aplica el motor de la calculadora a la misma persona, 30.000 € al año y alta en marzo de 2016, con baja el 3 de octubre de 2026: {aniosMeses(imp.mesesServicio)} de antigüedad y un salario diario de {eur2(imp.salarioDiario)}.
       </p>
       <div class="overflow-x-auto">
         <table class="my-4 w-full border-collapse text-sm">

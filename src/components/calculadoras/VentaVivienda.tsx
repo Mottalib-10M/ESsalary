@@ -1,7 +1,7 @@
 import BarraResultado from '../ui/BarraResultado';
 import { useState, useMemo } from 'react';
 import CampoEntrada from '../ui/CampoEntrada';
-import { formatEuros } from '../../lib/format-es';
+import { formatEuros, setFormatLocale } from '../../lib/format-es';
 
 /** Escala del ahorro IRPF 2025 */
 const TRAMOS_AHORRO = [
@@ -70,6 +70,7 @@ function calcularImpuestosVenta(
 }
 
 export default function VentaVivienda({ lang = 'es' }: { lang?: 'es' | 'en' }) {
+  setFormatLocale(lang);
   const l = lang === 'en';
   const [precioCompra, setPrecioCompra] = useState('180000');
   const [precioVenta, setPrecioVenta] = useState('250000');

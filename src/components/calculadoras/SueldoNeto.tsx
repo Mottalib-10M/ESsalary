@@ -5,7 +5,7 @@ import type { CCAACodigo } from '../../data/comunidades-autonomas';
 import CampoSalario from '../ui/CampoSalario';
 import SelectorCCAA from '../ui/SelectorCCAA';
 import SelectorSituacionFamiliar from '../ui/SelectorSituacionFamiliar';
-import PanelResultado from '../ui/PanelResultado';
+import PanelResultado, { NotaNeto } from '../ui/PanelResultado';
 
 interface SueldoNetoProps {
   initialBruto?: number;
@@ -169,8 +169,9 @@ export default function SueldoNeto({
       </div>
       <div data-resultat className="space-y-6">
         <BarraResultado />
-      <PanelResultado resultado={resultado} lang={lang} />
+      <PanelResultado resultado={resultado} lang={lang} nota={false} />
       </div>
+      <NotaNeto lang={lang} className="lg:col-span-2" />
     </div>
   );
 }

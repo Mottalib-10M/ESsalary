@@ -1,4 +1,5 @@
 ---
+import { aniosMeses } from '../../../lib/duracion';
 import Clamp from '../../../components/ui/Clamp.astro';
 import GuiaLayout from '../../../layouts/GuiaLayout.astro';
 import MiniSimAutonome from '../../../components/calc/MiniSimAutonome';
@@ -66,7 +67,7 @@ const related = [
       Involuntary early retirement covers collective redundancies, objective dismissals, insolvency, the death or retirement of an individual employer, force majeure and resignations caused by serious breaches by the employer. You need 33 years of contributions, six months registered as a jobseeker and proof that you received or claimed your compensation. The reduction runs up to {num(CI['48'][0], 2)}% for 48 months early with under 38 years and 6 months of contributions.
     </p>
     <p>
-      For a sales manager born in January 1963 with 34 years of contributions and a €2,700 base, made redundant and retiring now, the ordinary age would be {Math.floor(inv.edadOrdinariaMeses / 12)} years and {inv.edadOrdinariaMeses % 12} months. Retiring at {Math.floor(inv.edadJubilacionMeses / 12)} years and {inv.edadJubilacionMeses % 12} months means {inv.mesesAnticipo} months early and a {num(inv.coeficiente * 100, 2)}% cut: {eur(inv.pensionMensual)} a month.
+      For a sales manager born in January 1963 with 34 years of contributions and a €2,700 base, made redundant and retiring now, the ordinary age would be {aniosMeses(inv.edadOrdinariaMeses, 'en')}. Retiring at {aniosMeses(inv.edadJubilacionMeses, 'en')} means {inv.mesesAnticipo} months early and a {num(inv.coeficiente * 100, 2)}% cut: {eur(inv.pensionMensual)} a month.
     </p>
   </section>
 

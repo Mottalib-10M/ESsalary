@@ -2,7 +2,7 @@ import BarraResultado from '../ui/BarraResultado';
 import { useState, useMemo } from 'react';
 import { calcularSueldoNeto, situacionFamiliarDefecto, type SituacionFamiliar, type DesgloseSueldo } from '../../lib/irpf-engine';
 import { comunidadesAutonomas, type CCAACodigo } from '../../data/comunidades-autonomas';
-import { formatEuros, formatPercent } from '../../lib/format-es';
+import { formatEuros, formatPercent, setFormatLocale } from '../../lib/format-es';
 import CampoSalario from '../ui/CampoSalario';
 
 interface ComparadorComunidadesProps {
@@ -10,6 +10,7 @@ interface ComparadorComunidadesProps {
 }
 
 export default function ComparadorComunidades({ lang = 'es' }: ComparadorComunidadesProps) {
+  setFormatLocale(lang);
   const l = lang === 'en';
   const [brutoAnual, setBrutoAnual] = useState('30000');
   const [pagas, setPagas] = useState<12 | 14>(14);
@@ -64,6 +65,8 @@ export default function ComparadorComunidades({ lang = 'es' }: ComparadorComunid
               <p className="text-sm text-red-700 dark:text-red-400">{l ? 'Difference' : 'Diferencia'}: {formatEuros((maxNeto - minNeto) / 12)}/{l ? 'mo' : 'mes'}</p>
             </div>
           </div>
+
+          <p data-indice-defilement className="indice-defilement md:hidden">{lang === 'en' ? 'Swipe sideways to see the whole table →' : 'Desliza para ver toda la tabla →'}</p>
 
           <div className="overflow-x-auto rounded-lg border border-gray-200 dark:border-gray-600">
             <table className="w-full text-sm">

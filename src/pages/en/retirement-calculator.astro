@@ -1,4 +1,5 @@
 ---
+import { aniosMeses } from '../../lib/duracion';
 import Clamp from '../../components/ui/Clamp.astro';
 import CalculadoraLayout from '../../layouts/CalculadoraLayout.astro';
 import Jubilacion from '../../components/calculadoras/Jubilacion';
@@ -13,7 +14,7 @@ const sue = calcularJubilacion({ anioNacimiento: 1962, mesNacimiento: 11, mesesC
 const sueLate = calcularJubilacion({ anioNacimiento: 1962, mesNacimiento: 11, mesesCotizadosHoy: 492, baseActual: BASES_2026.maxima, edadDeseadaMeses: 780 + 24, ...ref });
 const E26 = J.edad['2026'], E27 = J.edad['2027'];
 const N26 = J.baseReguladora.nueva['2026'];
-const age = (m: number) => `${Math.floor(m / 12)} years${m % 12 ? ` and ${m % 12} months` : ''}`;
+const age = (m: number) => aniosMeses(m, 'en');
 const mm = (k: 'conyugeACargo' | 'unipersonal' | 'conyugeNoACargo') => eur(J.minimasAnuales['65'][k] / J.pagasAnuales);
 
 const title = 'State Pension Spain 2026: Retirement Calculator (Jubilación)';

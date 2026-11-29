@@ -3,7 +3,7 @@ import { dec } from '../../lib/dec';
 import { useState, useMemo } from 'react';
 import { calcularTarifaHora } from '../../lib/finanz-engine';
 import { calcularSueldoNeto, situacionFamiliarDefecto } from '../../lib/irpf-engine';
-import { formatEuros } from '../../lib/format-es';
+import { formatEuros, setFormatLocale } from '../../lib/format-es';
 import CampoSalario from '../ui/CampoSalario';
 import CampoEntrada from '../ui/CampoEntrada';
 
@@ -12,6 +12,7 @@ interface HoraTrabajadaProps {
 }
 
 export default function HoraTrabajada({ lang = 'es' }: HoraTrabajadaProps) {
+  setFormatLocale(lang);
   const l = lang === 'en';
   const [brutoAnual, setBrutoAnual] = useState('30000');
   const [horas, setHoras] = useState('40');

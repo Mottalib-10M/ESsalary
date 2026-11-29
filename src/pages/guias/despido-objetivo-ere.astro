@@ -1,4 +1,5 @@
 ---
+import { aniosMeses } from '../../lib/duracion';
 import Clamp from '../../components/ui/Clamp.astro';
 import GuiaLayout from '../../layouts/GuiaLayout.astro';
 import MiniSimAutonome from '../../components/calc/MiniSimAutonome';
@@ -44,7 +45,7 @@ const related = [
   <section>
     <h2 class="text-2xl font-bold text-charcoal dark:text-gray-100">Un año de sueldo como máximo: a partir de cuántos años importa</h2>
     <p>
-      Doce mensualidades son {num(O.topeMensualidades * 365 / 12)} días de salario. A {O.diasPorAnio} días por año, el tope se alcanza con {num(O.topeMensualidades * 365 / 12 / O.diasPorAnio, 2)} años de antigüedad: a partir de ahí, cada año más no suma nada. Una trabajadora con alta en junio de 2005 y 38.000 € al año acumula {Math.floor(o2.mesesServicio / 12)} años y {o2.mesesServicio % 12} meses: sus {num(o2.diasSinTope, 2)} días se recortan a {num(o2.diasIndemnizacion, 2)}, {eur(o2.indemnizacion)}. Por eso, en carreras largas, la diferencia entre objetivo e improcedente se dispara: si el juez declarase improcedente su despido, le corresponderían {eur(o2imp.indemnizacion)}, con el tramo de 45 días anterior a 2012 incluido. Son {eur(o2imp.indemnizacion - o2.indemnizacion)} más.
+      Doce mensualidades son {num(O.topeMensualidades * 365 / 12)} días de salario. A {O.diasPorAnio} días por año, el tope se alcanza con {num(O.topeMensualidades * 365 / 12 / O.diasPorAnio, 2)} años de antigüedad: a partir de ahí, cada año más no suma nada. Una trabajadora con alta en junio de 2005 y 38.000 € al año acumula {aniosMeses(o2.mesesServicio)}: sus {num(o2.diasSinTope, 2)} días se recortan a {num(o2.diasIndemnizacion, 2)}, {eur(o2.indemnizacion)}. Por eso, en carreras largas, la diferencia entre objetivo e improcedente se dispara: si el juez declarase improcedente su despido, le corresponderían {eur(o2imp.indemnizacion)}, con el tramo de 45 días anterior a 2012 incluido. Son {eur(o2imp.indemnizacion - o2.indemnizacion)} más.
     </p>
     <p>
       Esa diferencia explica que tantos despidos objetivos acaben en conciliación. La empresa debe probar la causa: unas pérdidas actuales o previstas, o una caída persistente de ingresos o ventas durante tres trimestres consecutivos frente a los mismos del año anterior, en el caso de la causa económica. Una carta genérica, que no concreta los datos, es el motivo más frecuente de improcedencia.

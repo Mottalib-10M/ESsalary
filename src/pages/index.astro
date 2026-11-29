@@ -71,25 +71,25 @@ import ContextoFiscal from '../components/ContextoFiscal.astro';
 ---
 
 <Layout title={title} description={description} schema={schemas}>
-  <section class="bg-light-gray py-5 sm:py-8 dark:bg-gray-800">
-    <div class="mx-auto max-w-4xl px-4 text-center">
+  {/* Bandeau unique : titre, chapeau et simulateur dans un seul conteneur peint (plus de couture). */}
+  <section data-bandeau class="py-5 sm:py-8">
+    <div class="mx-auto max-w-6xl px-4 text-center">
       <h1 class="mb-2 text-2xl font-bold text-charcoal sm:text-3xl md:text-5xl dark:text-gray-100">
         Calculadora de <span class="text-brand">Sueldo Neto</span> {CURRENT_FISCAL_YEAR}
       </h1>
-      <p class="mx-auto max-w-2xl text-base text-dark-gray sm:text-lg dark:text-gray-300">
+      <p class="mx-auto max-w-3xl text-base text-dark-gray sm:text-lg dark:text-gray-300">
         Calcula tu sueldo neto en segundos. IRPF por comunidad autónoma,
         cotizaciones a la Seguridad Social y deducciones familiares.
       </p>
     </div>
-  </section>
-
-  <section class="mx-auto max-w-5xl px-4 py-4 sm:py-6">
-    <div class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800">
-      <SueldoNeto client:idle />
+    <div data-sim class="mx-auto max-w-6xl px-4 pt-4 sm:pt-6">
+      <div class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800">
+        <SueldoNeto client:idle />
+      </div>
     </div>
   </section>
 
-  <section class="mx-auto max-w-4xl px-4 py-8">
+  <section class="mx-auto max-w-6xl px-4 py-8">
     <div class="prose max-w-none text-dark-gray dark:text-gray-300 leading-relaxed">
       <h2 class="text-2xl font-bold text-charcoal dark:text-gray-100">¿Qué es el sueldo neto y cómo se calcula en España?</h2>
       <p>
@@ -189,7 +189,7 @@ import ContextoFiscal from '../components/ContextoFiscal.astro';
   </section>
 
   <!-- FAQ Section for Rich Results -->
-  <section class="mx-auto max-w-4xl px-4 py-8">
+  <section class="mx-auto max-w-6xl px-4 py-8">
     <h2 class="mb-6 text-2xl font-bold text-charcoal dark:text-gray-100">
       Preguntas frecuentes sobre el sueldo neto
     </h2>
@@ -207,7 +207,7 @@ import ContextoFiscal from '../components/ContextoFiscal.astro';
     </div>
   </section>
 
-  <section class="mx-auto max-w-4xl px-4 py-8">
+  <section class="mx-auto max-w-6xl px-4 py-8">
     <h2 class="mb-6 text-2xl font-bold text-charcoal dark:text-gray-100">
       Otras calculadoras
     </h2>
@@ -230,7 +230,7 @@ import ContextoFiscal from '../components/ContextoFiscal.astro';
     </div>
   </section>
 
-  <section class="mx-auto max-w-4xl px-4 py-8">
+  <section class="mx-auto max-w-6xl px-4 py-8">
     <h2 class="mb-4 text-2xl font-bold text-charcoal dark:text-gray-100">
       Sueldos más consultados
     </h2>

@@ -147,5 +147,24 @@ const pageType = isHomepage ? 'home' : isGuide ? 'guide' : 'calculator';
       <slot />
     </main>
     <Footer locale={locale} />
+    {/* Tableau plus large que l'écran (mobile) : indice « desliza » posé juste avant son conteneur à défilement. */}
+    <script is:inline>
+      (function () {
+        function indice() {
+          document.querySelectorAll('main table').forEach(function (t) {
+            var b = t.parentElement;
+            if (!b || b.closest('astro-island') || !/(auto|scroll)/.test(getComputedStyle(b).overflowX)) return;
+            var d = b.scrollWidth - b.clientWidth > 4, p = b.previousElementSibling;
+            if (d && !(p && p.hasAttribute('data-indice-defilement'))) {
+              p = document.createElement('p'); p.setAttribute('data-indice-defilement', ''); p.className = 'indice-defilement not-prose';
+              p.textContent = document.documentElement.lang === 'en' ? 'Swipe sideways to see the whole table →' : 'Desliza para ver toda la tabla →';
+              b.before(p);
+            }
+            if (p && p.hasAttribute('data-indice-defilement')) p.hidden = !d;
+          });
+        }
+        addEventListener('load', indice); addEventListener('resize', indice);
+      })();
+    </script>
   </body>
 </html>

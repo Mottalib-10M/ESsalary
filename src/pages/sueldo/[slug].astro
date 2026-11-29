@@ -185,38 +185,40 @@ const schemas = [
 ---
 
 <Layout title={title} description={description} schema={schemas}>
-  <div class="mx-auto max-w-5xl px-4 pb-8 pt-4">
+  <div class="mx-auto max-w-6xl px-4 pb-8 pt-4">
     <!-- Breadcrumb + badge sur une rangée (RECETTE §5, 2026-10-11) -->
-    <div class="mb-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
-    <nav class="text-sm text-medium-gray" aria-label="Breadcrumb">
-      <ol class="flex items-center gap-1">
-        <li><a href="/" class="hover:text-brand">Inicio</a></li>
-        <li>/</li>
-        <li><a href="/sueldo/" class="hover:text-brand">Sueldos</a></li>
-        <li>/</li>
-        <li class="text-charcoal dark:text-gray-200">{amountFormatted} € brutos</li>
-      </ol>
-    </nav>
+    <div data-bandeau>
+      <div class="mb-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
+      <nav class="text-sm text-medium-gray" aria-label="Breadcrumb">
+        <ol class="flex items-center gap-1">
+          <li><a href="/" class="hover:text-brand">Inicio</a></li>
+          <li>/</li>
+          <li><a href="/sueldo/" class="hover:text-brand">Sueldos</a></li>
+          <li>/</li>
+          <li class="text-charcoal dark:text-gray-200">{amountFormatted} € brutos</li>
+        </ol>
+      </nav>
 
 
-    <!-- Trust badge -->
-    <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-500 dark:text-gray-400">
-      <span class="inline-flex items-center gap-1 rounded-full bg-brand/10 px-2.5 py-1 font-medium text-charcoal dark:text-brand">
-        <svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor">
-          <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd" />
-        </svg>
-        Actualizado para {CURRENT_FISCAL_YEAR}
-      </span>
-      <span>
-        Por <a href="/sobre-nosotros/" class="font-medium text-gray-700 dark:text-gray-300 hover:text-brand">{AUTHOR_NAME}, Editor de calculadoras y guías prácticas</a>
-      </span>
+      <!-- Trust badge -->
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-500 dark:text-gray-400">
+        <span class="inline-flex items-center gap-1 rounded-full bg-brand/10 px-2.5 py-1 font-medium text-charcoal dark:text-brand">
+          <svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd" />
+          </svg>
+          Actualizado para {CURRENT_FISCAL_YEAR}
+        </span>
+        <span>
+          Por <a href="/sobre-nosotros/" class="font-medium text-gray-700 dark:text-gray-300 hover:text-brand">{AUTHOR_NAME}, Editor de calculadoras y guías prácticas</a>
+        </span>
+      </div>
+      </div>
+
+      <!-- H1 -->
+      <h1 class="mb-3 text-2xl font-bold text-charcoal sm:text-3xl md:text-4xl dark:text-gray-100">
+        ¿Cuánto son {amountFormatted} € brutos {periodLabel} en neto? ({CURRENT_FISCAL_YEAR})
+      </h1>
     </div>
-    </div>
-
-    <!-- H1 -->
-    <h1 class="mb-3 text-2xl font-bold text-charcoal sm:text-3xl md:text-4xl dark:text-gray-100">
-      ¿Cuánto son {amountFormatted} € brutos {periodLabel} en neto? ({CURRENT_FISCAL_YEAR})
-    </h1>
 
     <!-- Hero result -->
     <div class="mb-4 rounded-xl bg-gradient-to-br from-gray-50 to-gray-100 p-4 text-center dark:from-gray-700 dark:to-gray-800">

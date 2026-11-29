@@ -1,10 +1,11 @@
 import BarraResultado from '../ui/BarraResultado';
 import { useState, useMemo } from 'react';
 import { calcularPrestamo } from '../../lib/finanz-engine';
-import { formatEuros, formatPercent } from '../../lib/format-es';
+import { formatEuros, formatPercent, setFormatLocale } from '../../lib/format-es';
 import CampoEntrada from '../ui/CampoEntrada';
 
 export default function Prestamo({ lang = 'es' }: { lang?: 'es' | 'en' }) {
+  setFormatLocale(lang);
   const l = lang === 'en';
   const [capital, setCapital] = useState('15000');
   const [tin, setTin] = useState('6.5');
@@ -50,6 +51,7 @@ export default function Prestamo({ lang = 'es' }: { lang?: 'es' | 'en' }) {
 
           <div>
             <h3 className="mb-3 text-lg font-semibold text-charcoal dark:text-gray-100">{l ? 'Amortization schedule' : 'Tabla de amortización'}</h3>
+            <p data-indice-defilement className="indice-defilement md:hidden">{lang === 'en' ? 'Swipe sideways to see the whole table →' : 'Desliza para ver toda la tabla →'}</p>
             <div className="overflow-x-auto rounded-lg border border-gray-200 dark:border-gray-600">
               <table className="w-full text-sm">
                 <thead>

@@ -1,10 +1,11 @@
 import BarraResultado from '../ui/BarraResultado';
 import { useState, useMemo } from 'react';
 import { calcularPlanAhorro } from '../../lib/finanz-engine';
-import { formatEuros, formatPercent } from '../../lib/format-es';
+import { formatEuros, formatPercent, setFormatLocale } from '../../lib/format-es';
 import CampoEntrada from '../ui/CampoEntrada';
 
 export default function PlanAhorro({ lang = 'es' }: { lang?: 'es' | 'en' }) {
+  setFormatLocale(lang);
   const l = lang === 'en';
   const [aportacion, setAportacion] = useState('300');
   const [tipo, setTipo] = useState('5');
@@ -48,6 +49,7 @@ export default function PlanAhorro({ lang = 'es' }: { lang?: 'es' | 'en' }) {
 
       {resultado.evolucion.length > 0 && (
         <div className="overflow-x-auto rounded-lg border border-gray-200 dark:border-gray-600">
+          <p data-indice-defilement className="indice-defilement sticky left-0 px-3 md:hidden">{lang === 'en' ? 'Swipe sideways to see the whole table →' : 'Desliza para ver toda la tabla →'}</p>
           <table className="w-full text-sm">
             <thead>
               <tr className="bg-gray-50 dark:bg-gray-700">

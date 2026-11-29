@@ -278,14 +278,26 @@ body header.sticky > div > a span, body header.sticky nav > div > button, body h
 body header.sticky img { background:#fff; border-radius:8px; padding:2px; }
 body header.sticky nav [class*="absolute"], #mobile-menu { background:#fff; }
 body header.sticky nav [class*="absolute"], #mobile-menu a, body header.sticky nav [class*="absolute"], #mobile-menu button, body header.sticky nav [class*="absolute"], #mobile-menu span { color:#0F172A; }
-/* Bandeau heros pleine largeur */
-main > section:first-child { background:#B30A1B; box-shadow:0 0 0 100vmax #B30A1B; clip-path:inset(-3rem -100vmax 0 -100vmax); margin-bottom:0; padding-top:1.25rem; padding-bottom:1.5rem; border:0; }
-main > section:first-child h1, main > section:first-child h1 *, main > section:first-child > p, main > section:first-child > div > p, main > section:first-child p, main > section:first-child li, main > section:first-child label, main > section:first-child span:not([class*="bg-"]) { color:#fff; }
-main > section:first-child h1 { letter-spacing:-0.02em; }
-main > section:first-child a { color:#fff; text-decoration:underline; text-decoration-color:#FFC400; text-decoration-thickness:2px; }
-main > section:nth-child(2) { background:#B30A1B; box-shadow:0 0 0 100vmax #B30A1B; clip-path:inset(0 -100vmax); padding-bottom:2.25rem; margin-bottom:2.25rem; border:0; }
-main > section:nth-child(2) > div:first-child { background:#fff; border:0; border-top:6px solid #FFC400; border-radius:14px; box-shadow:0 10px 30px rgba(0,0,0,.18); }
-main > section:nth-child(2) > div:first-child, main > section:nth-child(2) > div:first-child p, main > section:nth-child(2) > div:first-child label, main > section:nth-child(2) > div:first-child span, main > section:nth-child(2) > div:first-child h2, main > section:nth-child(2) > div:first-child h3, main > section:nth-child(2) > div:first-child li, main > section:nth-child(2) > div:first-child dt, main > section:nth-child(2) > div:first-child dd, main > section:nth-child(2) > div:first-child td, main > section:nth-child(2) > div:first-child th { color:#0F172A; }
+/* Bandeau unique (lot du 2026-11-29) : un seul conteneur peint [data-bandeau] sur toutes les pages (fil d'Ariane,
+   titre, chapeau ; sur l'accueil le simulateur en carte blanche [data-sim]). Remplace les deux blocs peints de l'accueil. */
+[data-bandeau] { background:#B30A1B; box-shadow:0 0 0 100vmax #B30A1B; clip-path:inset(-3rem -100vmax 0 -100vmax); padding-top:.5rem; padding-bottom:1rem; margin-bottom:.75rem; border:0; }
+[data-bandeau] > :last-child:not([data-sim]) { margin-bottom:0; }
+main > section[data-bandeau] { clip-path:inset(0 -100vmax); padding-top:1.75rem; padding-bottom:2.25rem; margin-bottom:0; }
+[data-bandeau] :is(h1, h1 *, nav, nav *, p, li, label, span:not([class*="bg-"]), div):not([data-sim] *) { color:#fff; }
+[data-bandeau] h1 { letter-spacing:-0.02em; }
+[data-bandeau] a:not([data-sim] *) { color:#fff; text-decoration:underline; text-decoration-color:#FFC400; text-decoration-thickness:2px; }
+[data-bandeau] span[class*="bg-brand"]:not([data-sim] *) { background:#fff; color:#0F172A; }
+[data-bandeau] [data-sim] > div:first-child { background:#fff; border:0; border-top:6px solid #FFC400; border-radius:14px; box-shadow:0 10px 30px rgba(0,0,0,.18); }
+[data-bandeau] [data-sim] > div:first-child :is(p, label, span, h2, h3, li, dt, dd, td, th) { color:#0F172A; }
+/* Menu : libellé lisible au survol et sur la rubrique en cours (blanc sur rouge, plus de rouge sur rouge) */
+body header.sticky nav > div > button:is(:hover, [class*="bg-brand"]), body header.sticky .dropdown-wrapper:hover > button, body header.sticky nav > a:is(:hover, [class*="bg-brand"]) { background:rgba(255,255,255,.16); color:#fff; }
+body header.sticky #mobile-menu-toggle { color:#fff; }
+body header.sticky #mobile-menu-toggle:is(:hover, [aria-expanded="true"]) { background:rgba(255,255,255,.16); }
+/* Simulateur à deux colonnes : la colonne des champs suit le résultat plus haut au lieu de laisser un grand vide */
+@media (min-width:1024px) and (min-height:760px) { astro-island > .grid.lg\:grid-cols-2.lg\:items-start > :first-child { position:sticky; top:5.5rem; } }
+/* Bloc partagé (ContextoFiscal…) posé dans un conteneur déjà centré : pas de seconde marge, même grille que le logo */
+.max-w-6xl .mx-auto.max-w-6xl.px-4 { padding-left:0; padding-right:0; }
+.indice-defilement { margin:.25rem 0; font-size:.8125rem; color:#475569; }
 /* Chiffres-resultats grands, dans l'accent, sur fond teinte */
 main [aria-live] :is([class*="text-2xl"],[class*="text-3xl"],[class*="text-4xl"]), main [data-resultat] :is([class*="text-2xl"],[class*="text-3xl"]), main .prose strong.big { font-size:2.1rem; line-height:1.15; color:#B30A1B; background:#FAEEEF; border-radius:8px; padding:.05em .3em; }
 /* Sections alternees blanc / teinte */

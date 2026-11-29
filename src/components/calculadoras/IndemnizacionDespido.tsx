@@ -128,14 +128,14 @@ export default function IndemnizacionDespido({ lang = 'es', hoy, enfoque = 'inde
           <p className="mt-1 text-xs text-gray-600 dark:text-gray-400">{' '}</p>
         </div>
         <CampoNumero id="dsp-salario" label={t.salario} value={salario} onChange={setSalario} suffix={lang === 'en' ? '€/year' : '€/año'} max={5_000_000} locale={loc} help={t.salarioAyuda} />
-        <div className="flex h-full flex-col">
+        <div className="flex h-full flex-col sm:col-span-2">
           <label htmlFor="dsp-tipo" className="mb-1 flex-1 text-sm font-medium text-gray-700 dark:text-gray-300">{t.tipo}</label>
           <select id="dsp-tipo" value={tipo} onChange={(e) => setTipo(e.target.value as TipoExtincion)} className={sel}>
             {(Object.keys(t.tipos) as TipoExtincion[]).map((k) => <option key={k} value={k}>{t.tipos[k]}</option>)}
           </select>
           <p className="mt-1 text-xs text-gray-600 dark:text-gray-400">{' '}</p>
         </div>
-        <div className="flex h-full flex-col">
+        <div className="flex h-full flex-col sm:col-span-2">
           <label htmlFor="dsp-pagas" className="mb-1 flex-1 text-sm font-medium text-gray-700 dark:text-gray-300">{t.pagas}</label>
           <select id="dsp-pagas" value={pagas} onChange={(e) => setPagas(e.target.value as Pagas)} className={sel}>
             <option value="14">{t.pagas14}</option><option value="12">{t.pagas12}</option>
@@ -194,6 +194,7 @@ export default function IndemnizacionDespido({ lang = 'es', hoy, enfoque = 'inde
                 </div>
               )}
             </div>
+            <p data-indice-defilement className="indice-defilement md:hidden">{lang === 'en' ? 'Swipe sideways to see the whole table →' : 'Desliza para ver toda la tabla →'}</p>
             <div className="overflow-x-auto rounded-lg border border-gray-200 dark:border-gray-600">
               <table className="w-full text-sm">
                 <caption className="sr-only">{head}</caption>
@@ -224,9 +225,9 @@ export default function IndemnizacionDespido({ lang = 'es', hoy, enfoque = 'inde
             </div>
           </>
         )}
-        <p className="text-xs text-gray-600 dark:text-gray-400">{t.hip} <a href={t.metodoHref} className="underline hover:text-brand">{t.metodo}</a></p>
       </div>
       </div>
+      <p className="text-xs text-gray-600 lg:col-span-2 dark:text-gray-400">{t.hip} <a href={t.metodoHref} className="underline hover:text-brand">{t.metodo}</a></p>
     </div>
   );
 }

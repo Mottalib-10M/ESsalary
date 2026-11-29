@@ -2,7 +2,7 @@ import BarraResultado from '../ui/BarraResultado';
 import { dec } from '../../lib/dec';
 import { useState, useMemo } from 'react';
 import { calcularParo } from '../../lib/finanz-engine';
-import { formatEuros } from '../../lib/format-es';
+import { formatEuros, setFormatLocale } from '../../lib/format-es';
 import CampoEntrada from '../ui/CampoEntrada';
 
 interface ParoProps {
@@ -10,6 +10,7 @@ interface ParoProps {
 }
 
 export default function Paro({ lang = 'es' }: ParoProps) {
+  setFormatLocale(lang);
   const l = lang === 'en';
   const [baseCotizacion, setBaseCotizacion] = useState('2000');
   const [aniosCotizados, setAniosCotizados] = useState('4');
