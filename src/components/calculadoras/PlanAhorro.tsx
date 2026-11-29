@@ -23,10 +23,10 @@ export default function PlanAhorro({ lang = 'es' }: { lang?: 'es' | 'en' }) {
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:items-start">
       <div className="space-y-6">
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-2">
-        <CampoEntrada id="pa-aportacion" label={l ? 'Monthly contribution' : 'Aportación mensual'} value={aportacion} onChange={setAportacion} min={0} max={100000} step="any" suffix={l ? '€/mo' : '€/mes'} />
-        <CampoEntrada id="pa-tipo" label={l ? 'Annual return' : 'Rentabilidad anual'} value={tipo} onChange={setTipo} min={0} max={30} step={0.1} suffix="%" />
-        <CampoEntrada id="pa-anios" label={l ? 'Years' : 'Años'} value={anios} onChange={setAnios} min={1} max={60} step={1} suffix={l ? 'years' : 'años'} />
-        <CampoEntrada id="pa-capital" label={l ? 'Initial capital' : 'Capital inicial'} value={capitalInicial} onChange={setCapitalInicial} min={0} max={10000000} step="any" suffix="€" />
+        <CampoEntrada lang={lang} id="pa-aportacion" label={l ? 'Monthly contribution' : 'Aportación mensual'} value={aportacion} onChange={setAportacion} min={0} max={100000} step="any" suffix={l ? '€/mo' : '€/mes'} />
+        <CampoEntrada lang={lang} id="pa-tipo" label={l ? 'Annual return' : 'Rentabilidad anual'} value={tipo} onChange={setTipo} min={0} max={30} step={0.1} suffix="%" />
+        <CampoEntrada lang={lang} id="pa-anios" label={l ? 'Years' : 'Años'} value={anios} onChange={setAnios} min={1} max={60} step={1} suffix={l ? 'years' : 'años'} />
+        <CampoEntrada lang={lang} id="pa-capital" label={l ? 'Initial capital' : 'Capital inicial'} value={capitalInicial} onChange={setCapitalInicial} min={0} max={10000000} step="any" suffix="€" />
       </div>
 
       </div>

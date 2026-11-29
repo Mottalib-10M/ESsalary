@@ -44,9 +44,9 @@ export default function HoraTrabajada({ lang = 'es' }: HoraTrabajadaProps) {
       <CampoSalario id="ht-bruto" label={l ? 'Gross salary' : 'Salario bruto'} value={brutoAnual} onChange={setBrutoAnual} min={0} max={300000} step="any" divisor={14} lang={lang} />
 
       <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-2">
-        <CampoEntrada id="ht-horas" label={l ? 'Hours/week' : 'Horas/semana'} value={horas} onChange={setHoras} min={1} max={60} step={1} suffix={l ? 'h/week' : 'h/semana'} />
-        <CampoEntrada id="ht-vacaciones" label={l ? 'Weeks of vacation' : 'Semanas vacaciones'} value={vacaciones} onChange={setVacaciones} min={0} max={10} step={1} suffix={l ? 'weeks' : 'semanas'} />
-        <CampoEntrada id="ht-festivos" label={l ? 'Public holidays/year' : 'Días festivos/año'} value={festivos} onChange={setFestivos} min={0} max={20} step={1} suffix={l ? 'days' : 'días'} />
+        <CampoEntrada lang={lang} id="ht-horas" label={l ? 'Hours/week' : 'Horas/semana'} value={horas} onChange={setHoras} min={1} max={60} step={1} suffix={l ? 'h/week' : 'h/semana'} />
+        <CampoEntrada lang={lang} id="ht-vacaciones" label={l ? 'Weeks of vacation' : 'Semanas vacaciones'} value={vacaciones} onChange={setVacaciones} min={0} max={10} step={1} suffix={l ? 'weeks' : 'semanas'} />
+        <CampoEntrada lang={lang} id="ht-festivos" label={l ? 'Public holidays/year' : 'Días festivos/año'} value={festivos} onChange={setFestivos} min={0} max={20} step={1} suffix={l ? 'days' : 'días'} />
       </div>
 
       </div>

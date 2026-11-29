@@ -1,4 +1,4 @@
-import { parseEs } from './CampoEntrada';
+import { leerNumero } from '../../lib/leer-numero';
 import { useState, useEffect, useRef } from 'react';
 
 type ModoSalario = 'anual' | 'mensual';
@@ -79,7 +79,7 @@ export default function CampoSalario({
     ? texto
     : String(bruto ?? '') === '' || !Number.isFinite(brutoNum)
       ? bruto
-      : Math.round(brutoNum).toLocaleString('es-ES');
+      : Math.round(brutoNum).toLocaleString(lang === 'en' ? 'en-GB' : 'es-ES');
   const annualNum = Number(value) || 0;
   const mensualNum = Number(mensual) || 0;
 
@@ -98,11 +98,11 @@ export default function CampoSalario({
             onChange={(e) => {
               const f = e.target.value.replace(/[^\d.,]/g, '');
               setTexto(f);
-              const x = parseEs(f);
+              const x = leerNumero(f, lang);
               const v = f === '' || !Number.isFinite(x) ? '' : String(x);
               return modo === 'anual' ? handleAnualChange(v) : handleMensualChange(v);
             }}
-            onFocus={() => setTexto(String(bruto ?? '') === '' || !Number.isFinite(brutoNum) ? String(bruto ?? '') : String(Math.round(brutoNum * 100) / 100).replace('.', ','))}
+            onFocus={() => setTexto(String(bruto ?? '') === '' || !Number.isFinite(brutoNum) ? String(bruto ?? '') : String(Math.round(brutoNum * 100) / 100).replace('.', lang === 'en' ? '.' : ','))}
             onBlur={() => setTexto(null)}
             min={min}
             max={modo === 'anual' ? max : Math.round(max / divisor)}

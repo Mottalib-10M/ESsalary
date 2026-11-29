@@ -133,7 +133,7 @@ export default function PlusvaliaMunicipal({ lang = 'es' }: { lang?: 'es' | 'en'
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:items-start">
       <div className="space-y-6">
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-2">
-        <CampoEntrada
+        <CampoEntrada lang={lang}
           id="plv-catastral"
           label={l ? 'Cadastral land value' : 'Valor catastral del suelo'}
           value={valorCatastralSuelo}
@@ -144,7 +144,7 @@ export default function PlusvaliaMunicipal({ lang = 'es' }: { lang?: 'es' | 'en'
           suffix="€"
           helpText={l ? 'Check your property tax bill (IBI)' : 'Consulta tu recibo del IBI'}
         />
-        <CampoEntrada
+        <CampoEntrada lang={lang}
           id="plv-compra"
           label={l ? 'Property purchase price' : 'Precio de compra del inmueble'}
           value={precioCompra}
@@ -154,7 +154,7 @@ export default function PlusvaliaMunicipal({ lang = 'es' }: { lang?: 'es' | 'en'
           step="any"
           suffix="€"
         />
-        <CampoEntrada
+        <CampoEntrada lang={lang}
           id="plv-venta"
           label={l ? 'Property sale price' : 'Precio de venta del inmueble'}
           value={precioVenta}
@@ -164,7 +164,7 @@ export default function PlusvaliaMunicipal({ lang = 'es' }: { lang?: 'es' | 'en'
           step="any"
           suffix="€"
         />
-        <CampoEntrada
+        <CampoEntrada lang={lang}
           id="plv-anios"
           label={l ? 'Years of ownership' : 'Años de tenencia'}
           value={aniosTenencia}
@@ -174,7 +174,7 @@ export default function PlusvaliaMunicipal({ lang = 'es' }: { lang?: 'es' | 'en'
           step={1}
           suffix={l ? 'years' : 'años'}
         />
-        <CampoEntrada
+        <CampoEntrada lang={lang}
           id="plv-tipo"
           label={l ? 'Municipal tax rate' : 'Tipo impositivo municipal'}
           value={tipoImpositivo}

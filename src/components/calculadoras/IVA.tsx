@@ -71,7 +71,7 @@ export default function IVA({ lang = 'es' }: { lang?: 'es' | 'en' }) {
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:items-start">
       <div className="space-y-6">
       {/* Entrada del importe */}
-      <CampoEntrada
+      <CampoEntrada lang={lang}
         id="iva-importe"
         label={l ? 'Amount' : 'Importe'}
         value={importe}

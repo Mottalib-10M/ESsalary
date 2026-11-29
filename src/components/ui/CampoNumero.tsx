@@ -6,17 +6,8 @@
  * - sélection du contenu au focus juste après le rendu, premier relâchement du clic neutralisé.
  */
 import { type ChangeEvent, useLayoutEffect, useRef, useState } from 'react';
+import { leerNumero } from '../../lib/leer-numero';
 
-export function leerNumero(input: string): number {
-  const c = input.replace(/[^\d.,-]/g, '');
-  const lc = c.lastIndexOf(','), ld = c.lastIndexOf('.');
-  let s = c;
-  if (lc > ld) s = c.replace(/\./g, '').replace(',', '.');
-  else if (/^-?\d{1,3}(\.\d{3})+$/.test(c)) s = c.replace(/\./g, '');
-  else s = c.replace(/,/g, '');
-  const n = parseFloat(s);
-  return Number.isFinite(n) ? n : 0;
-}
 
 interface Props {
   id: string;
@@ -57,7 +48,7 @@ export default function CampoNumero({ id, label, value, onChange, suffix, help, 
             onChange={(e: ChangeEvent<HTMLInputElement>) => {
               const t = e.target.value.replace(/[^0-9.,\s-]/g, '');
               setTexto(t);
-              const n = leerNumero(t);
+              const n = leerNumero(t, locale) || 0;
               setExcede(n > max);
               onChange(Math.min(n, max));
             }}

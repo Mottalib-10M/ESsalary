@@ -70,10 +70,10 @@ export default function Hipoteca({ lang = 'es' }: HipotecaProps) {
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:items-start">
       <div className="space-y-6">
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-2">
-        <CampoEntrada id="hip-precio" label={l ? 'Property price' : 'Precio de la vivienda'} value={precio} onChange={setPrecio} min={0} max={5000000} step="any" suffix="€" />
-        <CampoEntrada id="hip-ahorro" label={l ? 'Down payment' : 'Ahorro aportado'} value={ahorro} onChange={setAhorro} min={0} max={5000000} step="any" suffix="€" />
-        <CampoEntrada id="hip-plazo" label={l ? 'Term' : 'Plazo'} value={plazo} onChange={setPlazo} min={5} max={40} step={1} suffix={l ? 'years' : 'años'} />
-        <CampoEntrada id="hip-interes" label={l ? 'Annual interest rate' : 'Tipo de interés anual'} value={interes} onChange={setInteres} min={0} max={20} step={0.1} suffix="%" helpText={tipo === 'variable' ? (l ? 'Euribor + spread' : 'Euríbor + diferencial') : (l ? 'Fixed rate' : 'Tipo fijo')} />
+        <CampoEntrada lang={lang} id="hip-precio" label={l ? 'Property price' : 'Precio de la vivienda'} value={precio} onChange={setPrecio} min={0} max={5000000} step="any" suffix="€" />
+        <CampoEntrada lang={lang} id="hip-ahorro" label={l ? 'Down payment' : 'Ahorro aportado'} value={ahorro} onChange={setAhorro} min={0} max={5000000} step="any" suffix="€" />
+        <CampoEntrada lang={lang} id="hip-plazo" label={l ? 'Term' : 'Plazo'} value={plazo} onChange={setPlazo} min={5} max={40} step={1} suffix={l ? 'years' : 'años'} />
+        <CampoEntrada lang={lang} id="hip-interes" label={l ? 'Annual interest rate' : 'Tipo de interés anual'} value={interes} onChange={setInteres} min={0} max={20} step={0.1} suffix="%" helpText={tipo === 'variable' ? (l ? 'Euribor + spread' : 'Euríbor + diferencial') : (l ? 'Fixed rate' : 'Tipo fijo')} />
         <div className="flex h-full flex-col">
           <label className="mb-1 flex-1 text-sm font-medium text-gray-700 dark:text-gray-300">{l ? 'Mortgage type' : 'Tipo de hipoteca'}</label>
           <div>

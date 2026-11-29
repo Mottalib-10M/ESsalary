@@ -13,7 +13,8 @@ const ccaaOrdenadas = [...comunidadesAutonomas].sort((a, b) =>
 
 export default function SelectorCCAA({ value, onChange, id = 'ccaa', lang = 'es' }: SelectorCCAAProps) {
   return (
-    <div className="flex h-full flex-col">
+    // Pleine ligne : noms officiels complets (« Comunidad Foral de Navarra ») sans coupure.
+    <div className="col-span-full flex h-full flex-col">
       <label htmlFor={id} className="mb-1 flex-1 text-sm font-medium text-gray-700 dark:text-gray-300">
         {lang === 'en' ? 'Autonomous Community' : 'Comunidad Autónoma'}
       </label>
@@ -26,7 +27,7 @@ export default function SelectorCCAA({ value, onChange, id = 'ccaa', lang = 'es'
         >
           {ccaaOrdenadas.map((ccaa) => (
             <option key={ccaa.codigo} value={ccaa.codigo}>
-              {ccaa.nombre.length > 20 ? ccaa.nombreCorto : ccaa.nombre}{ccaa.esForal ? ' (Foral)' : ''}
+              {ccaa.nombre}{ccaa.esForal && !ccaa.nombre.includes('Foral') ? ' (Foral)' : ''}
             </option>
           ))}
         </select>

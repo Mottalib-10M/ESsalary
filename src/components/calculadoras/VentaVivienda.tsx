@@ -101,7 +101,7 @@ export default function VentaVivienda({ lang = 'es' }: { lang?: 'es' | 'en' }) {
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:items-start">
       <div className="space-y-6">
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-2">
-        <CampoEntrada
+        <CampoEntrada lang={lang}
           id="vv-precio-compra"
           label={l ? 'Purchase price' : 'Precio de compra'}
           value={precioCompra}
@@ -111,7 +111,7 @@ export default function VentaVivienda({ lang = 'es' }: { lang?: 'es' | 'en' }) {
           step="any"
           suffix="€"
         />
-        <CampoEntrada
+        <CampoEntrada lang={lang}
           id="vv-precio-venta"
           label={l ? 'Sale price' : 'Precio de venta'}
           value={precioVenta}
@@ -121,7 +121,7 @@ export default function VentaVivienda({ lang = 'es' }: { lang?: 'es' | 'en' }) {
           step="any"
           suffix="€"
         />
-        <CampoEntrada
+        <CampoEntrada lang={lang}
           id="vv-gastos-compra"
           label={l ? 'Purchase costs' : 'Gastos de compra'}
           value={gastosCompra}
@@ -132,7 +132,7 @@ export default function VentaVivienda({ lang = 'es' }: { lang?: 'es' | 'en' }) {
           suffix="€"
           helpText={l ? 'Notary, registry, transfer tax, etc.' : 'Notaría, registro, ITP, etc.'}
         />
-        <CampoEntrada
+        <CampoEntrada lang={lang}
           id="vv-gastos-venta"
           label={l ? 'Sale costs' : 'Gastos de venta'}
           value={gastosVenta}
@@ -143,7 +143,7 @@ export default function VentaVivienda({ lang = 'es' }: { lang?: 'es' | 'en' }) {
           suffix="€"
           helpText={l ? 'Agency, certificates, cancellation' : 'Agencia, certificados, cancelación'}
         />
-        <CampoEntrada
+        <CampoEntrada lang={lang}
           id="vv-mejoras"
           label={l ? 'Improvement investments' : 'Inversiones en mejoras'}
           value={mejoras}

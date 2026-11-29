@@ -22,7 +22,7 @@ const COMUNIDADES: { value: ComunidadAutonoma; label: string }[] = [
   { value: 'madrid', label: 'Madrid' },
   { value: 'cataluna', label: 'Cataluña' },
   { value: 'andalucia', label: 'Andalucía' },
-  { value: 'valencia', label: 'C. Valenciana' },
+  { value: 'valencia', label: 'Comunitat Valenciana' },
   { value: 'paisvasco', label: 'País Vasco' },
   { value: 'galicia', label: 'Galicia' },
   { value: 'castillayleon', label: 'Castilla y León' },
@@ -32,10 +32,10 @@ const COMUNIDADES: { value: ComunidadAutonoma; label: string }[] = [
 ];
 
 const GRUPOS: { value: GrupoParentesco; label: string }[] = [
-  { value: 'I', label: 'Grupo I: descendientes menores de 21' },
-  { value: 'II', label: 'Grupo II: cónyuge, ascend. y descend.' },
-  { value: 'III', label: 'Grupo III: hermanos, tíos, sobrinos' },
-  { value: 'IV', label: 'Grupo IV: otros (sin parentesco)' },
+  { value: 'I', label: 'Grupo I: descendientes menores de 21 años' },
+  { value: 'II', label: 'Grupo II: descendientes de 21 años o más, cónyuge, ascendientes' },
+  { value: 'III', label: 'Grupo III: hermanos, tíos, sobrinos y parientes por afinidad' },
+  { value: 'IV', label: 'Grupo IV: otros (sin parentesco cercano)' },
 ];
 
 /** Escala progresiva estatal del Impuesto de Sucesiones */
@@ -193,9 +193,9 @@ export default function Herencia({ lang = 'es' }: HerenciaProps) {
 
   const GRUPOS_I18N: { value: GrupoParentesco; label: string }[] = l
     ? [
-        { value: 'I', label: 'Group I: descendants under 21' },
-        { value: 'II', label: 'Group II: descendants 21+, spouse, ascendants' },
-        { value: 'III', label: 'Group III: siblings, uncles, nephews' },
+        { value: 'I', label: 'Group I: descendants under 21 years old' },
+        { value: 'II', label: 'Group II: descendants aged 21 or over, spouse, ascendants' },
+        { value: 'III', label: 'Group III: siblings, uncles and aunts, nephews and nieces, in-laws' },
         { value: 'IV', label: 'Group IV: others (no close kinship)' },
       ]
     : GRUPOS;
@@ -212,7 +212,7 @@ export default function Herencia({ lang = 'es' }: HerenciaProps) {
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:items-start">
       <div className="space-y-6">
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-2">
-        <CampoEntrada
+        <CampoEntrada lang={lang}
           id="her-valor"
           label={l ? 'Inheritance value' : 'Valor de la herencia'}
           value={valor}
@@ -245,30 +245,32 @@ export default function Herencia({ lang = 'es' }: HerenciaProps) {
             <p className="mt-1 text-xs text-gray-500">{' '}</p>
           </div>
         </div>
-        <div className="flex h-full flex-col sm:col-span-2">
-          <label
-            htmlFor="her-grupo"
-            className="mb-1 flex-1 text-sm font-medium text-gray-700 dark:text-gray-300"
-          >
+        {/* Groupes en boutons radio pleine ligne : le libellé entier passe à la ligne au lieu d'être coupé
+            dans une liste (règle de l'éditeur, 2026-11-29). */}
+        <fieldset className="sm:col-span-2">
+          <legend className="mb-1 text-sm font-medium text-gray-700 dark:text-gray-300">
             {l ? 'Kinship group' : 'Grupo de parentesco'}
-          </label>
-          <div>
-            <select
-              id="her-grupo"
-              value={grupo}
-              onChange={(e) => setGrupo(e.target.value as GrupoParentesco)}
-              className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100"
-            >
-              {GRUPOS_I18N.map((g) => (
-                <option key={g.value} value={g.value}>
-                  {g.label}
-                </option>
-              ))}
-            </select>
-            <p className="mt-1 text-xs text-gray-500">{' '}</p>
+          </legend>
+          <div className="grid gap-2 sm:grid-cols-2">
+            {GRUPOS_I18N.map((g) => (
+              <label
+                key={g.value}
+                className={`flex cursor-pointer items-start gap-2 rounded-lg border px-3 py-2 text-sm ${grupo === g.value ? 'border-brand bg-brand/5 text-charcoal dark:text-gray-100' : 'border-gray-300 bg-white text-gray-700 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200'}`}
+              >
+                <input
+                  type="radio"
+                  name="her-grupo"
+                  value={g.value}
+                  checked={grupo === g.value}
+                  onChange={() => setGrupo(g.value)}
+                  className="mt-0.5 h-4 w-4 shrink-0 accent-brand"
+                />
+                <span>{g.label}</span>
+              </label>
+            ))}
           </div>
-        </div>
-        <CampoEntrada
+        </fieldset>
+        <CampoEntrada lang={lang}
           id="her-patrimonio"
           label={l ? "Heir's pre-existing assets" : 'Patrimonio preexistente del heredero'}
           value={patrimonio}

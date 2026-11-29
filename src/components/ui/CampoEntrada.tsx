@@ -1,17 +1,5 @@
 import { type InputHTMLAttributes, useState } from 'react';
-
-/** Lit un nombre tapé à l'espagnole : « 3,5 », « 250.000 », « 1.234,56 » ; « 3.5 » reste 3,5. */
-export function parseEs(input: string): number {
-  const c = input.replace(/[^\d.,-]/g, '');
-  if (c === '' || c === '-') return NaN;
-  const coma = c.lastIndexOf(','), punto = c.lastIndexOf('.');
-  let t: string;
-  if (coma > punto) t = c.replace(/\./g, '').replace(',', '.');
-  else if (coma >= 0) t = c.replace(/,/g, '');
-  else if (/^-?\d{1,3}(\.\d{3})+$/.test(c)) t = c.replace(/\./g, '');
-  else t = c;
-  return parseFloat(t);
-}
+import { leerNumero } from '../../lib/leer-numero';
 
 interface CampoEntradaProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'onChange'> {
   label: string;
@@ -20,6 +8,7 @@ interface CampoEntradaProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
   suffix?: string;
   helpText?: string;
   id: string;
+  lang?: 'es' | 'en';
 }
 
 export default function CampoEntrada({
@@ -29,10 +18,11 @@ export default function CampoEntrada({
   suffix,
   helpText,
   id,
+  lang = 'es',
   ...rest
 }: CampoEntradaProps) {
   // Le champ qu'on remplit garde sa frappe brute tant qu'il a le focus ; au blur on montre le
-  // nombre mis en forme à l'espagnole : milliers par un point, décimales par une virgule
+  // nombre mis en forme selon la langue de la page (es : 1.234,5 ; en : 1,234.5)
   // (RECETTE §4.1). Le parent reçoit toujours un nombre lisible par Number() (« 3.5 »), si bien
   // que « 3,5 » se calcule avec 3,5 (bug du 2026-10-12 : « 3.0 » s'affichait « 30 » et
   // « 3,5 » donnait 0).
@@ -40,7 +30,7 @@ export default function CampoEntrada({
   const s = String(value ?? '');
   const n = Number(s);
   const fmt = (x: number, agrupar: boolean) =>
-    x.toLocaleString('es-ES', { maximumFractionDigits: 4, useGrouping: agrupar });
+    x.toLocaleString(lang === 'en' ? 'en-GB' : 'es-ES', { maximumFractionDigits: 4, useGrouping: agrupar });
   const mostrado = bruto !== null ? bruto : s === '' || !Number.isFinite(n) ? s : fmt(n, true);
 
   const prClass = !suffix
@@ -66,7 +56,7 @@ export default function CampoEntrada({
             onChange={(e) => {
               const f = e.target.value.replace(/[^0-9.,\s-]/g, '');
               setBruto(f);
-              const x = parseEs(f);
+              const x = leerNumero(f, lang);
               onChange(f.trim() === '' ? '' : Number.isFinite(x) ? String(x) : '');
             }}
             onFocus={() => setBruto(s === '' || !Number.isFinite(n) ? s : fmt(n, false))}
