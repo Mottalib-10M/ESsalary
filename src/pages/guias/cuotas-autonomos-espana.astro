@@ -22,7 +22,7 @@ const faqs = [
   },
   {
     question: '¿Cómo se calculan los rendimientos netos de un autónomo?',
-    answer: 'Los rendimientos netos se calculan restando a los ingresos totales (facturación) los gastos deducibles de la actividad (alquiler, suministros, material, seguros, cuota de autónomos, etc.). A ese resultado se le aplica además una deducción genérica del 7% por gastos de difícil justificación.',
+    answer: 'Los rendimientos netos se calculan restando a los ingresos totales (facturación) los gastos deducibles de la actividad (alquiler, suministros, material, seguros, cuota de autónomos, etc.). Para la cotización, a ese resultado se le aplica además una deducción genérica del 7% (3% para autónomos societarios), prevista en el artículo 308 de la Ley General de la Seguridad Social.',
   },
   {
     question: '¿Un autónomo puede cambiar de tramo de cotización durante el año?',
@@ -133,9 +133,9 @@ import MiniSimAutonome from '../../components/calc/MiniSimAutonome';
         <p>
           Deduce todos los gastos necesarios para el desarrollo de tu actividad (los detallamos en la siguiente sección). El resultado es tu <strong>rendimiento neto previo</strong>.
         </p>
-        <h3 class="text-lg font-bold text-charcoal dark:text-gray-100">Paso 3: Aplica la deducción por gastos de difícil justificación</h3>
+        <h3 class="text-lg font-bold text-charcoal dark:text-gray-100">Paso 3: Aplica la deducción genérica del 7%</h3>
         <p>
-          Si tributas en estimación directa simplificada (la mayoría de autónomos), puedes deducir un <strong>7% adicional</strong> sobre el rendimiento neto previo (3,5% para autónomos societarios). Este porcentaje cubre gastos menores difíciles de documentar.
+          Para calcular la cotización, la Seguridad Social aplica una <strong>deducción genérica del 7%</strong> sobre el rendimiento neto previo (3% para autónomos societarios), según el artículo 308 de la Ley General de la Seguridad Social. No hay que confundirla con los gastos de difícil justificación del IRPF, que se explican más abajo.
         </p>
         <h3 class="text-lg font-bold text-charcoal dark:text-gray-100">Paso 4: Divide entre 12</h3>
         <p>
@@ -184,7 +184,7 @@ import MiniSimAutonome from '../../components/calc/MiniSimAutonome';
 
         <h3 class="text-lg font-bold text-charcoal dark:text-gray-100">Estimación directa simplificada</h3>
         <p>
-          La mayoría de autónomos tributan en <strong>estimación directa simplificada</strong>. En este régimen, el rendimiento neto se calcula como la diferencia entre ingresos y gastos deducibles, con la deducción adicional del 7% por gastos de difícil justificación. Es el régimen que se aplica por defecto si la cifra de negocio no supera los 600.000 €/año.
+          La mayoría de autónomos tributan en <strong>estimación directa simplificada</strong>. En este régimen, el rendimiento neto se calcula como la diferencia entre ingresos y gastos deducibles, con una deducción por provisiones y gastos de difícil justificación del 5%, con un máximo de 2.000 € (10% y 3.000 € en 2026, Real Decreto-ley 43/2026). Es el régimen que se aplica por defecto si la cifra de negocio no supera los 600.000 €/año.
         </p>
 
         <h3 class="text-lg font-bold text-charcoal dark:text-gray-100">Pagos fraccionados trimestrales (modelo 130)</h3>
@@ -235,7 +235,7 @@ import MiniSimAutonome from '../../components/calc/MiniSimAutonome';
               <td class="px-3 py-2 text-right tabular-nums font-medium">32.000,00 €</td>
             </tr>
             <tr class="border-b border-gray-100 dark:border-gray-700">
-              <td class="px-3 py-2">Deducción 7% difícil justificación</td>
+              <td class="px-3 py-2">Deducción genérica del 7%</td>
               <td class="px-3 py-2 text-right tabular-nums text-amber-600">− 2.240,00 €</td>
             </tr>
             <tr class="border-b border-gray-100 dark:border-gray-700">

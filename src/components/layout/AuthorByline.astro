@@ -7,7 +7,9 @@ interface Props {
 }
 
 const locale = Astro.props.locale || 'es';
-const date = Astro.props.date || new Date().toISOString().split('T')[0];
+// Pas de date par défaut : celle du jour de construction avançait à chaque déploiement (IV.8.2) ;
+// la vraie date de la page est posée par src/integrations/trust-kit.mjs.
+const date = Astro.props.date;
 const aboutHref = locale === 'en' ? '/en/about/' : '/sobre-nosotros/';
 const byLabel = locale === 'en' ? 'Written by' : 'Escrito por';
 const updatedLabel = locale === 'en' ? 'Updated' : 'Actualizado';
@@ -18,7 +20,6 @@ const updatedLabel = locale === 'en' ? 'Updated' : 'Actualizado';
     {byLabel} <a href={aboutHref} class="font-medium text-charcoal hover:text-brand dark:text-gray-200">Radif Partners</a>
     <span class="mx-1">·</span>
     {locale === 'en' ? 'Publisher of calculators and practical guides' : 'Editor de calculadoras y guías prácticas'}
-    <span class="mx-1">·</span>
-    {updatedLabel} {date}
+    {date && <><span class="mx-1">·</span>{updatedLabel} {date}</>}
   </span>
 </div>

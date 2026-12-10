@@ -7,7 +7,7 @@ const title = `Unemployment Benefit Calculator Spain ${CURRENT_FISCAL_YEAR}: How
 const description = `How much unemployment benefit will you get and for how long? Enter your contribution base and work history to calculate your SEPE benefits in Spain ${CURRENT_FISCAL_YEAR}.`;
 
 const faqs = [
-  { question: 'How is unemployment benefit calculated in Spain?', answer: `Unemployment benefit is based on your average contribution base over the last 180 days worked. You receive 70% of that base for the first 180 days, then 50% from day 181 onwards. In ${CURRENT_FISCAL_YEAR}, the minimum is around €560/month (no children) or €750/month (with children), and the maximum is approximately €1,575/month (no children).` },
+  { question: 'How is unemployment benefit calculated in Spain?', answer: `Unemployment benefit is based on your average contribution base over the last 180 days worked. You receive 70% of that base for the first 180 days, then 60% from day 181 onwards. In ${CURRENT_FISCAL_YEAR}, the minimum is around €560/month (no children) or €749/month (with children), and the maximum is approximately €1,225/month (no children).` },
   { question: 'How long can I receive unemployment benefit?', answer: 'Duration depends on your contribution history over the last 6 years: from 4 months (for 360 days contributed) up to a maximum of 24 months (for 2,160+ days contributed). For every 360 days contributed, you receive 120 days of benefit.' },
   { question: 'Do I qualify for unemployment benefit if I resign?', answer: 'Generally no. Voluntary resignation does not qualify for contributory unemployment benefit. However, there are exceptions: if you resign due to a substantial change in working conditions, unpaid wages, or workplace harassment, you may be able to claim. You should seek legal advice before resigning.' },
 ];
@@ -36,7 +36,7 @@ const faqs = [
         Spain's unemployment protection system (prestación por desempleo) provides income support to workers who lose their jobs involuntarily. The benefit amount is calculated as a percentage of your recent contribution base, not your last salary, which is an important distinction. Your contributions over the past 6 years determine both the amount and the duration of your benefit. The benefit pays 70% of that base for the first 180 days and 60% thereafter, within floors and ceilings that depend on whether you have dependent children, and it lasts from four months to two years according to how long you contributed. You must register as a jobseeker and sign the activity commitment within fifteen working days of the dismissal. Voluntary resignation does not qualify, which is the single most common reason a claim is refused.
       </p>
       <p>
-        The system has floor and ceiling amounts that are updated annually. Even high earners are capped at approximately €1,575/month (without dependants), while lower earners are guaranteed a minimum amount. Understanding your entitlement before leaving a job can help you plan your finances during the transition period.
+        The system has floor and ceiling amounts that are updated annually. Even high earners are capped at approximately €1,225/month (without dependants), while lower earners are guaranteed a minimum amount. Understanding your entitlement before leaving a job can help you plan your finances during the transition period.
       </p>
     </div>
   </section>
@@ -113,7 +113,7 @@ const faqs = [
         The contribution base is the amount on which your Social Security contributions were calculated each month. For most workers, this is close to their gross monthly salary, but it is capped at the maximum contribution base (€5,101.20/month in 2026) and cannot fall below the minimum base. Pagas extra are included in the contribution base if they are prorated across all months.
       </p>
       <p>
-        Once the regulatory base is established, the benefit percentage is applied: <strong>70% for the first 180 days</strong>, then <strong>50% from day 181 onwards</strong>. For instance, if your regulatory base is €2,500/month, you would receive €1,750/month during the first six months, then €1,250/month thereafter, subject to the minimum and maximum limits.
+        Once the regulatory base is established, the benefit percentage is applied: <strong>70% for the first 180 days</strong>, then <strong>60% from day 181 onwards</strong>. For instance, if your regulatory base is €2,500/month, 70% gives €1,750/month and 60% gives €1,500/month; both exceed the cap, so without children you would receive the maximum of €1,225/month for the whole period (€1,400 with one child, €1,575 with two or more).
       </p>
     </div>
   </section>
@@ -137,19 +137,19 @@ const faqs = [
           </thead>
           <tbody>
             <tr class="border-t border-gray-200 dark:border-gray-700">
-              <td class="px-4 py-2">No dependent children</td><td class="px-4 py-2">~€560</td><td class="px-4 py-2">~€1,575</td>
+              <td class="px-4 py-2">No dependent children</td><td class="px-4 py-2">~€560</td><td class="px-4 py-2">~€1,225</td>
             </tr>
             <tr class="border-t border-gray-200 dark:border-gray-700">
-              <td class="px-4 py-2">1 dependent child</td><td class="px-4 py-2">~€750</td><td class="px-4 py-2">~€1,800</td>
+              <td class="px-4 py-2">1 dependent child</td><td class="px-4 py-2">~€749</td><td class="px-4 py-2">~€1,400</td>
             </tr>
             <tr class="border-t border-gray-200 dark:border-gray-700">
-              <td class="px-4 py-2">2+ dependent children</td><td class="px-4 py-2">~€750</td><td class="px-4 py-2">~€2,025</td>
+              <td class="px-4 py-2">2+ dependent children</td><td class="px-4 py-2">~€749</td><td class="px-4 py-2">~€1,575</td>
             </tr>
           </tbody>
         </table>
       </div>
       <p>
-        These thresholds mean that higher earners will receive proportionally less of their previous salary as a percentage, while lower earners are protected by the minimum floor. A worker earning €60,000 gross who loses their job would be capped at roughly €1,575/month (without children) despite their regulatory base supporting a higher theoretical amount. Conversely, a minimum-wage worker would receive at least €560/month even if 70% of their regulatory base falls below that level.
+        These thresholds mean that higher earners will receive proportionally less of their previous salary as a percentage, while lower earners are protected by the minimum floor. A worker earning €60,000 gross who loses their job would be capped at roughly €1,225/month (without children) despite their regulatory base supporting a higher theoretical amount. Conversely, a minimum-wage worker would receive at least €560/month even if 70% of their regulatory base falls below that level.
       </p>
     </div>
   </section>
@@ -163,7 +163,7 @@ const faqs = [
         Spain's unemployment protection system has two main tiers that serve different populations and circumstances. <strong>Prestación por desempleo (contributory benefit):</strong> This is the primary unemployment benefit described throughout this page. It requires at least 360 days of contributions in the last six years, is linked to your contribution base, and lasts between 4 and 24 months. It is subject to IRPF taxation (withholding is usually low due to the reduced income level) and Social Security contributions are paid on your behalf during this period, protecting your pension and healthcare entitlements.
       </p>
       <p>
-        <strong>Subsidio por desempleo (non-contributory assistance):</strong> This is a lower-level safety net for workers who do not qualify for the contributory benefit or who have exhausted it. The subsidio pays a flat amount equal to 80% of the IPREM (approximately €480/month). Eligibility criteria are stricter: you must demonstrate insufficient income (generally below 75% of the SMI), and duration varies between 6 and 30 months depending on your situation. Specific categories include workers over 45 who have exhausted contributory benefits, workers over 52 approaching retirement, those with family responsibilities, and emigrants returning to Spain.
+        <strong>Subsidio por desempleo (non-contributory assistance):</strong> This is a lower-level safety net for workers who do not qualify for the contributory benefit or who have exhausted it. The subsidio pays 95% of the IPREM for the first 180 days (€570/month), 90% from day 181 to 360 (€540/month) and 80% thereafter (€480/month), based on an IPREM of €600/month. Eligibility criteria are stricter: you must demonstrate insufficient income (generally below 75% of the SMI), and duration varies between 6 and 30 months depending on your situation. Specific categories include workers over 45 who have exhausted contributory benefits, workers over 52 approaching retirement, those with family responsibilities, and emigrants returning to Spain.
       </p>
       <p>
         For expats, the distinction matters primarily in terms of planning. If you are considering leaving Spain after losing a job, be aware that unemployment benefits generally cannot be exported outside the EU. Within the EU, you can transfer your benefit to another member state for up to three months under certain conditions, using the U2 form.

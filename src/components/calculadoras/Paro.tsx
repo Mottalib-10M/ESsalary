@@ -57,7 +57,7 @@ export default function Paro({ lang = 'es' }: ParoProps) {
             <div className="rounded-xl bg-gradient-to-br from-blue-50 to-blue-100 p-6 text-center dark:from-blue-900/30 dark:to-blue-900/10">
               <p className="text-sm font-medium text-blue-600 dark:text-blue-400">{l ? 'Benefit from month 7 onwards' : 'Prestación a partir del mes 7'}</p>
               <p className="mt-1 text-2xl font-bold text-blue-700 dark:text-blue-300">{formatEuros(resultado.prestacionMensualResto)}/{l ? 'mo' : 'mes'}</p>
-              <p className="mt-1 text-xs text-blue-600 dark:text-blue-400">{l ? '50% of the regulatory base' : '50% de la base reguladora'}</p>
+              <p className="mt-1 text-xs text-blue-600 dark:text-blue-400">{l ? '60% of the regulatory base' : '60% de la base reguladora'}</p>
             </div>
           </div>
 

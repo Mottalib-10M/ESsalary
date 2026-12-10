@@ -195,9 +195,10 @@ export function calcularParo(
   const duracionMeses = duracionDias / 30;
 
   const prestacion180Diaria = baseReguladoraDiaria * 0.70;
-  const prestacionRestoDiaria = baseReguladoraDiaria * 0.50;
+  const prestacionRestoDiaria = baseReguladoraDiaria * 0.60; // LGSS art. 270.2
 
-  const ipremMensual = 600;
+  // LGSS art. 270.3 : IPREM mensual (600 €, Ley 31/2022, presupuesto prorrogado) incrementado en una sexta parte
+  const ipremMensual = 600 * 7 / 6;
 
   let topeMaximo: number;
   let topeMinimo: number;

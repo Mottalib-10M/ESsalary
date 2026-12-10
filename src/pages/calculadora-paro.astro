@@ -9,7 +9,7 @@ const description = 'Introduce tu base de cotización y tiempo cotizado para sab
 const faqs = [
   {
     question: '¿Cuánto se cobra de paro en España?',
-    answer: 'La prestación por desempleo es el 70% de la base reguladora durante los primeros 180 días (6 meses), y el 50% a partir del día 181. Existen topes máximos y mínimos según el número de hijos a cargo. La base reguladora es la media de las bases de cotización por contingencias profesionales de los últimos 180 días, excluidas las horas extra, por lo que la prestación suele quedar por debajo de lo que la gente calcula de memoria.',
+    answer: 'La prestación por desempleo es el 70% de la base reguladora durante los primeros 180 días (6 meses), y el 60% a partir del día 181. Existen topes máximos y mínimos según el número de hijos a cargo. La base reguladora es la media de las bases de cotización por contingencias profesionales de los últimos 180 días, excluidas las horas extra, por lo que la prestación suele quedar por debajo de lo que la gente calcula de memoria.',
   },
   {
     question: '¿Cuánto tiempo puedo cobrar el paro?',
@@ -53,7 +53,7 @@ import ContextoFiscal from '../components/ContextoFiscal.astro';
       </p>
       <h3 class="mt-10 mb-3 text-lg font-semibold text-charcoal dark:text-gray-100">Cuánto se cobra: la base reguladora y los porcentajes</h3>
       <p>
-        La base reguladora de la prestación se calcula con la media de las bases de cotización por contingencias profesionales de los últimos 180 días trabajados (6 meses). No es lo mismo que tu último sueldo: si has tenido salarios variables, complementos por turnos o has cambiado de puesto, la media puede diferir del último salario. Sobre esa base reguladora se aplica el 70% durante los primeros 180 días de prestación, y el 50% a partir del día 181. Hay topes máximos que dependen de las cargas familiares: sin hijos, el máximo es el 175% del IPREM; con un hijo, el 200%; con dos o más, el 225%. También hay mínimos para garantizar una cuantía básica de subsistencia.
+        La base reguladora de la prestación se calcula con la media de las bases de cotización por contingencias profesionales de los últimos 180 días trabajados (6 meses). No es lo mismo que tu último sueldo: si has tenido salarios variables, complementos por turnos o has cambiado de puesto, la media puede diferir del último salario. Sobre esa base reguladora se aplica el 70% durante los primeros 180 días de prestación, y el 60% a partir del día 181. Hay topes máximos que dependen de las cargas familiares: sin hijos, el máximo es el 175% del IPREM incrementado en una sexta parte (≈ 1.225 €); con un hijo, el 200% (≈ 1.400 €); con dos o más, el 225% (≈ 1.575 €). También hay mínimos para garantizar una cuantía básica de subsistencia.
       </p>
       <h3 class="mt-10 mb-3 text-lg font-semibold text-charcoal dark:text-gray-100">Duración: la tabla que debes conocer</h3>
       <p>
@@ -72,12 +72,12 @@ import ContextoFiscal from '../components/ContextoFiscal.astro';
         <li><strong>Base reguladora:</strong> media de las bases de cotización de los últimos 180 días = 2.167 €/mes.</li>
         <li><strong>Duración:</strong> 1.080 días cotizados (3 años) en los últimos 6 años → 360 días de prestación (12 meses).</li>
         <li><strong>Primeros 180 días:</strong> 70% × 2.167 = 1.517 €/mes brutos.</li>
-        <li><strong>Del día 181 al 360:</strong> 50% × 2.167 = 1.084 €/mes brutos.</li>
+        <li><strong>Del día 181 al 360:</strong> 60% × 2.167 = 1.300 €/mes brutos.</li>
         <li><strong>Tope máximo (sin hijos):</strong> 175% del IPREM ≈ 1.225 €. Como los 1.517 € de los primeros 6 meses superan el tope, Ana cobraría el máximo: <strong>1.225 €/mes</strong>.</li>
-        <li><strong>Últimos 6 meses:</strong> los 1.084 € no superan el tope, así que cobra <strong>1.084 €/mes</strong>.</li>
+        <li><strong>Últimos 6 meses:</strong> los 1.300 € también superan el tope, así que cobra <strong>1.225 €/mes</strong>.</li>
       </ol>
       <p>
-        Si Ana tuviera un hijo a cargo, el tope subiría al 200% del IPREM (≈ 1.400 €), y cobraría los 1.517 € íntegros durante los primeros 6 meses.
+        Si Ana tuviera un hijo a cargo, el tope subiría al 200% del IPREM (≈ 1.400 €), cobraría 1.400 €/mes durante los primeros 6 meses (los 1.517 € superan ese tope) y los 1.300 € íntegros después.
       </p>
 
       <h3 class="mt-10 mb-3 text-lg font-semibold text-charcoal dark:text-gray-100">Tabla de duración de la prestación</h3>
@@ -108,7 +108,7 @@ import ContextoFiscal from '../components/ContextoFiscal.astro';
 
       <h3 class="mt-10 mb-3 text-lg font-semibold text-charcoal dark:text-gray-100">Subsidio por desempleo: cuando se agota la prestación contributiva</h3>
       <p>
-        Agotar los 24 meses de prestación contributiva no significa quedarse sin ningún ingreso. El subsidio por desempleo es una prestación asistencial gestionada por el SEPE que cubre a quienes ya no tienen derecho a la prestación contributiva. Su cuantía fija es el 80% del IPREM, lo que en 2025 equivale a unos 480 €/mes. No es mucho, pero puede ser la diferencia entre mantener unos gastos mínimos y quedarse en la calle.
+        Agotar los 24 meses de prestación contributiva no significa quedarse sin ningún ingreso. El subsidio por desempleo es una prestación asistencial gestionada por el SEPE que cubre a quienes ya no tienen derecho a la prestación contributiva. Su cuantía es el 95% del IPREM durante los primeros 180 días (570 €/mes), el 90% del día 181 al 360 (540 €/mes) y el 80% después (480 €/mes), con un IPREM de 600 €/mes. No es mucho, pero puede ser la diferencia entre mantener unos gastos mínimos y quedarse en la calle.
       </p>
       <p>
         Los requisitos varían según el perfil. Quien tiene cargas familiares (hijos menores de 26 años o mayores con discapacidad a cargo) accede al subsidio tras agotar la contributiva, con una duración de hasta 18 meses prorrogables a 30 en algunos supuestos. Los mayores de 45 años sin cargas familiares que agotan su prestación tienen derecho a 6 meses de subsidio. Y quienes no cotizaron los 360 días mínimos para la contributiva pero sí acumulan al menos 3 meses (con cargas familiares) o 6 meses (sin cargas) pueden acceder al subsidio por cotización insuficiente, con una duración de entre 6 y 21 meses. Por ejemplo, Roberto, de 52 años, trabajó 18 años como encargado de almacén en Zaragoza. Tras agotar sus 24 meses de paro, accedió al subsidio para mayores de 52 años, que se extiende hasta la edad de jubilación y además le computa como cotización a efectos de pensión.

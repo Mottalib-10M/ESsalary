@@ -152,15 +152,15 @@ export function buildArticleSchema(
   datePublished?: string,
   dateModified?: string,
 ) {
-  const now = new Date().toISOString().split('T')[0];
   return {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline,
     description,
     url: buildCanonical(url),
-    datePublished: datePublished || now,
-    dateModified: dateModified || now,
+    // Pas de date du jour de construction (IV.8.2) : dateModified réelle dans le WebPage de trust-kit.
+    ...(datePublished && { datePublished }),
+    ...(dateModified && { dateModified }),
     inLanguage: LANG_MAP[locale],
     author: {
       '@type': 'Organization',

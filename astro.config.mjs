@@ -61,10 +61,7 @@ export default defineConfig({
       // Toutes les pages indexables, et elles seules : les fiches /en/salary/<montant>/ sont
       // en noindex, l'index /en/salary/ ne l'est pas.
       filter: (page) => { const p = new URL(page).pathname; return !p.includes('/404') && !/^\/en\/salary\/[^/]+\/$/.test(p); },
-      serialize(item) {
-        item.lastmod = new Date('2026-10-03').toISOString();
-        return item;
-      },
+      // Pas de lastmod : une date unique pour toutes les pages serait fausse (MASTERFACTORY IV.8.2).
       i18n: {
         defaultLocale: 'es',
         locales: { es: 'es-ES', en: 'en-GB' },

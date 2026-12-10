@@ -20,7 +20,7 @@ interface Props {
   related: { label: string; href: string }[];
   date?: string;
 }
-const { title, description, h1, path, locale = 'es', crumb, faqs, sources, related, date = '2026-10-03' } = Astro.props;
+const { title, description, h1, path, locale = 'es', crumb, faqs, sources, related, date } = Astro.props;
 const en = locale === 'en';
 const home = en ? '/en/' : '/';
 const guides = en ? '/en/guides/' : '/guias/';
